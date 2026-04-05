@@ -1,0 +1,2114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عقاراتي v5 — إدارة العقارات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#1a9e78;--teal-d:#0e6b52;--teal-l:#e8f7f3;--teal-m:#b3e6d8;
+  --amber:#c47c0d;--amber-l:#fef3dc;--amber-m:#f5c842;
+  --red:#d94f4f;--red-l:#fdf0f0;--blue:#2e7fd4;--blue-l:#e8f2fc;
+  --purple:#7c5cbf;--purple-l:#f0ecfb;--green:#2d9a5a;--green-l:#e9f7ef;
+  --orange:#e07020;--orange-l:#fef0e6;
+  --bg:#f4f2ee;--sidebar-bg:#0d2e24;--card:#fff;--border:#e8e4dc;
+  --text:#1a1a18;--text-2:#5a584f;--text-3:#9a9790;
+  --shadow:0 2px 12px rgba(0,0,0,.07);--shadow-m:0 8px 32px rgba(0,0,0,.12);
+  --r:12px;--r-l:18px;--sidebar-w:260px;--topbar-h:60px;
+  --font:'Cairo','Tajawal',sans-serif;
+}
+html{font-size:15px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);direction:rtl;min-height:100vh}
+
+/* LOGIN */
+.login-screen{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-bg{position:absolute;inset:0;background:linear-gradient(135deg,#0d2e24 0%,#1a4d3c 40%,#071a13 100%)}
+.login-bg::after{content:'';position:absolute;inset:0;background-image:radial-gradient(circle at 20% 50%,rgba(26,158,120,.15) 0%,transparent 50%),radial-gradient(circle at 80% 20%,rgba(196,124,13,.1) 0%,transparent 40%)}
+.login-card{position:relative;z-index:1;background:#fff;border-radius:24px;padding:40px 44px;width:100%;max-width:420px;box-shadow:0 32px 80px rgba(0,0,0,.4);animation:loginSlide .4s cubic-bezier(.34,1.56,.64,1)}
+@keyframes loginSlide{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+.login-brand{text-align:center;margin-bottom:32px}
+.login-brand-icon{font-size:48px;margin-bottom:10px;display:block}
+.login-brand-name{font-size:26px;font-weight:900;color:var(--sidebar-bg)}
+.login-brand-sub{font-size:12px;color:var(--text-3);margin-top:4px}
+.login-title{font-size:18px;font-weight:800;color:var(--text);margin-bottom:22px}
+.login-field{margin-bottom:16px}
+.login-field label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.login-field input{width:100%;padding:11px 16px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:14px;color:var(--text);background:var(--bg);outline:none;direction:rtl;transition:border-color .2s}
+.login-field input:focus{border-color:var(--teal);background:#fff}
+.password-wrap{position:relative}
+.password-wrap input{padding-left:42px}
+.toggle-pass{position:absolute;left:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;opacity:.5}
+.toggle-pass:hover{opacity:1}
+.login-error{color:var(--red);font-size:12px;margin-bottom:12px;min-height:16px}
+.login-success{color:var(--teal);font-size:12px;margin-bottom:12px;min-height:16px;font-weight:600}
+.btn-login{width:100%;padding:13px;background:var(--teal);color:#fff;border:none;border-radius:12px;font-family:var(--font);font-size:15px;font-weight:700;cursor:pointer;transition:all .2s;margin-bottom:12px}
+.btn-login:hover{background:var(--teal-d);transform:translateY(-1px)}
+.btn-forgot{width:100%;padding:8px;background:none;border:none;color:var(--text-3);font-family:var(--font);font-size:13px;cursor:pointer;text-align:center}
+.btn-forgot:hover{color:var(--teal)}
+.forgot-desc{font-size:13px;color:var(--text-2);margin-bottom:20px;line-height:1.6}
+.login-footer{text-align:center;font-size:11px;color:var(--text-3);margin-top:24px;padding-top:20px;border-top:1px solid var(--border)}
+
+/* APP */
+.app-wrapper{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{width:var(--sidebar-w);background:var(--sidebar-bg);min-height:100vh;display:flex;flex-direction:column;position:fixed;right:0;top:0;bottom:0;z-index:200;transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.sidebar-brand{display:flex;align-items:center;gap:12px;padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,.08)}
+.brand-icon{font-size:28px}.brand-name{color:#fff;font-size:18px;font-weight:700}.brand-sub{color:rgba(255,255,255,.45);font-size:11px;margin-top:1px}
+.sidebar-nav{flex:1;padding:16px 12px;display:flex;flex-direction:column;gap:4px}
+.nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:rgba(255,255,255,.6);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s}
+.nav-item:hover{background:rgba(255,255,255,.08);color:rgba(255,255,255,.9)}
+.nav-item.active{background:var(--teal);color:#fff}
+.nav-icon{font-size:16px;width:20px;text-align:center;flex-shrink:0}
+.nav-badge{margin-right:auto;background:var(--amber-m);color:var(--sidebar-bg);font-size:11px;font-weight:700;min-width:20px;height:20px;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.nav-badge:empty{display:none}
+.sidebar-footer{padding:16px 12px 24px;border-top:1px solid rgba(255,255,255,.08)}
+.owner-card{display:flex;align-items:center;gap:10px}
+.owner-avatar{width:38px;height:38px;border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.owner-name{color:#fff;font-size:13px;font-weight:600}.owner-role{color:rgba(255,255,255,.45);font-size:11px}
+.logout-btn{background:rgba(255,255,255,.1);border:none;color:rgba(255,255,255,.6);width:32px;height:32px;border-radius:8px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0}
+.logout-btn:hover{background:var(--red);color:#fff}
+
+/* TOPBAR */
+.topbar{display:none;position:fixed;top:0;right:0;left:0;z-index:150;height:var(--topbar-h);background:var(--sidebar-bg);align-items:center;justify-content:space-between;padding:0 16px}
+.menu-btn{background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:4px}
+.topbar-brand{color:#fff;font-size:17px;font-weight:700}
+.topbar-notif{position:relative;color:#fff;font-size:20px;cursor:pointer}
+.topbar-badge{position:absolute;top:-4px;left:-4px;background:var(--amber-m);color:var(--sidebar-bg);font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.topbar-badge:empty{display:none}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:190}
+
+/* MAIN */
+.main-content{margin-right:var(--sidebar-w);flex:1;min-height:100vh;padding:28px 32px 60px}
+.page{display:none;animation:fadeIn .25s ease}.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.page-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.page-title{font-size:26px;font-weight:800;color:var(--text)}.page-date{color:var(--text-3);font-size:13px}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--card);border-radius:var(--r-l);padding:20px;border:1px solid var(--border);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;background:var(--teal);border-radius:0 var(--r-l) var(--r-l) 0}
+.stat-card.amber::before{background:var(--amber)}.stat-card.blue::before{background:var(--blue)}.stat-card.red::before{background:var(--red)}.stat-card.green::before{background:var(--green)}.stat-card.green::before{background:var(--green)}
+.stat-icon{font-size:28px;margin-bottom:10px;display:block}
+.stat-label{font-size:12px;color:var(--text-3);margin-bottom:4px;font-weight:500}
+.stat-value{font-size:26px;font-weight:900;color:var(--text);line-height:1}
+.stat-sub{font-size:12px;color:var(--text-3);margin-top:6px}
+
+/* CARD */
+.card{background:var(--card);border-radius:var(--r-l);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.card-header{padding:18px 22px 14px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border)}
+.card-header h3{font-size:15px;font-weight:700;color:var(--text)}
+.dashboard-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* CHART */
+.chart-wrap{padding:20px 22px 16px}
+.chart-bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-bottom:8px}
+.chart-bar{flex:1;border-radius:6px 6px 0 0;background:var(--teal);opacity:.75;cursor:pointer;min-height:4px;transition:opacity .2s}
+.chart-bar:hover{opacity:1}.chart-bar.highlight{background:var(--amber);opacity:.9}
+.chart-labels{display:flex;gap:8px}
+.chart-label{flex:1;text-align:center;font-size:10px;color:var(--text-3)}
+
+/* TX */
+.transactions-list{padding:8px 0}
+.tx-row{display:flex;justify-content:space-between;align-items:center;padding:12px 22px;border-bottom:1px solid var(--border)}
+.tx-row:last-child{border-bottom:none}
+.tx-label{font-size:13px;color:var(--text)}.tx-sub{font-size:11px;color:var(--text-3);margin-top:2px}
+.tx-amount{font-size:14px;font-weight:700}
+.tx-amount.income{color:var(--green)}.tx-amount.expense{color:var(--red)}
+
+/* PROPS OVERVIEW */
+.props-overview{padding:0 22px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.prop-mini{padding:14px;border-radius:var(--r);border:1px solid var(--border);background:var(--bg);cursor:pointer;transition:box-shadow .2s}
+.prop-mini:hover{box-shadow:var(--shadow)}
+.prop-mini-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px}
+.prop-mini-meta{font-size:11px;color:var(--text-3)}
+
+/* FILTERS */
+.filters-bar{display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap}
+.search-input{flex:1;min-width:200px;padding:10px 16px;border:1px solid var(--border);border-radius:10px;font-family:var(--font);font-size:14px;background:var(--card);color:var(--text);outline:none;direction:rtl;transition:border-color .2s}
+.search-input:focus{border-color:var(--teal)}
+.filter-pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{padding:7px 16px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-family:var(--font);font-size:13px;color:var(--text-2);cursor:pointer;transition:all .2s;font-weight:500}
+.pill:hover{border-color:var(--teal);color:var(--teal)}.pill.active{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:18px}
+
+/* PROP CARD */
+.prop-card{background:var(--card);border-radius:var(--r-l);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;transition:box-shadow .2s}
+.prop-card:hover{box-shadow:var(--shadow-m)}
+.prop-card-header{padding:18px 18px 12px}
+.prop-card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.prop-card-name{font-size:16px;font-weight:700;color:var(--text)}.prop-card-loc{font-size:12px;color:var(--text-3);margin-top:2px}
+.prop-card-meta{display:flex;gap:14px;flex-wrap:wrap}
+.prop-meta-item{font-size:12px;color:var(--text-2);display:flex;align-items:center;gap:4px}
+.prop-contract-bar{padding:12px 18px;background:var(--bg);border-top:1px solid var(--border)}
+.prop-contract-info{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-bottom:6px}
+.progress-wrap{height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+.progress-fill{height:100%;border-radius:3px;background:var(--teal);transition:width .4s}
+.progress-fill.warning{background:var(--amber)}.progress-fill.expired{background:var(--red)}
+.prop-card-actions{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--border);flex-wrap:wrap}
+
+/* TENANT CARD */
+.tenant-card{background:var(--card);border-radius:var(--r-l);border:1px solid var(--border);box-shadow:var(--shadow);padding:18px;display:flex;gap:14px;transition:box-shadow .2s}
+.tenant-card:hover{box-shadow:var(--shadow-m)}
+.tenant-avatar{width:50px;height:50px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#fff}
+.tenant-info{flex:1;min-width:0}
+.tenant-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px}
+.tenant-detail{font-size:12px;color:var(--text-2);margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.tenant-actions{display:flex;flex-direction:column;gap:6px}
+
+/* CONTRACT CARD */
+.contracts-list{display:flex;flex-direction:column;gap:16px}
+.contract-card{background:var(--card);border-radius:var(--r-l);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden}
+.contract-card.expiring{border-color:var(--amber)}
+.contract-card.terminated{border-color:var(--red);opacity:.9}
+.contract-header{padding:18px 20px 14px;display:flex;justify-content:space-between;align-items:flex-start}
+.contract-parties{display:flex;flex-direction:column;gap:2px}
+.contract-name{font-size:16px;font-weight:700;color:var(--text)}
+.contract-prop{font-size:13px;color:var(--text-2)}
+.contract-meta{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border)}
+.contract-meta-item{padding:14px 20px;border-left:1px solid var(--border)}
+.contract-meta-item:last-child{border-left:none}
+.contract-meta-label{font-size:11px;color:var(--text-3);margin-bottom:4px}
+.contract-meta-value{font-size:14px;font-weight:700;color:var(--text)}
+.contract-meta-value.highlight{color:var(--teal)}
+.contract-progress{padding:14px 20px;border-top:1px solid var(--border)}
+.contract-progress-top{display:flex;justify-content:space-between;font-size:12px;color:var(--text-3);margin-bottom:8px}
+.contract-actions{display:flex;gap:8px;padding:12px 20px;border-top:1px solid var(--border);background:var(--bg);flex-wrap:wrap}
+.terminated-banner{background:var(--red-l);border-top:1px solid var(--red);padding:10px 20px;display:flex;align-items:center;gap:10px}
+.terminated-banner-text{font-size:12px;color:var(--red);font-weight:600}
+
+/* FINANCE TABS */
+.finance-tabs{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:12px;border:1px solid var(--border);margin-bottom:20px;width:fit-content}
+.finance-tab{padding:8px 20px;border-radius:10px;border:none;background:transparent;font-family:var(--font);font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;transition:all .2s}
+.finance-tab.active{background:var(--card);color:var(--teal);box-shadow:var(--shadow)}
+
+/* PAYMENTS */
+.payment-row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.payment-row:last-child{border-bottom:none}
+.payment-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--green-l)}
+.payment-info{flex:1}
+.payment-desc{font-size:13px;font-weight:600;color:var(--text)}
+.payment-sub{font-size:11px;color:var(--text-3);margin-top:2px}
+.payment-amount{font-size:15px;font-weight:700;color:var(--green)}
+
+/* EXPENSE */
+.expense-row{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border)}
+.expense-row:last-child{border-bottom:none}
+.expense-icon{width:36px;height:36px;border-radius:10px;background:var(--amber-l);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.expense-info{flex:1;padding:0 12px}
+.expense-type{font-size:13px;font-weight:600;color:var(--text)}
+.expense-sub{font-size:11px;color:var(--text-3);margin-top:2px}
+.expense-amount{font-size:14px;font-weight:700;color:var(--red)}
+.revenue-row{display:flex;align-items:center;padding:14px 20px;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap}
+.revenue-row:last-child{border-bottom:none}
+.revenue-bar-wrap{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden;min-width:60px}
+.revenue-bar-fill{height:100%;background:var(--teal);border-radius:3px}
+
+/* NOTIFICATIONS */
+.notif-section-title{font-size:13px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px;margin-top:24px}
+.notif-section-title:first-child{margin-top:0}
+.notif-card{background:var(--card);border-radius:var(--r-l);border:1px solid var(--border);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:12px}
+.notif-card.urgent{border-color:var(--amber);background:#fffbf2}
+.notif-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.notif-name{font-size:15px;font-weight:700;color:var(--text)}.notif-prop{font-size:12px;color:var(--text-2);margin-top:2px}
+.notif-expiry{font-size:12px;color:var(--amber);font-weight:600;margin-bottom:14px}
+.notif-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge-green{background:var(--green-l);color:#1a7040}
+.badge-amber{background:var(--amber-l);color:#8a5100}
+.badge-red{background:var(--red-l);color:#a03030}
+.badge-blue{background:var(--blue-l);color:#1a5ea0}
+.badge-purple{background:var(--purple-l);color:#5040a0}
+.badge-orange{background:var(--orange-l);color:#8a3800}
+.badge-gray{background:var(--bg);color:var(--text-3);border:1px solid var(--border)}
+
+/* BUTTONS */
+.btn-primary{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary:hover{background:var(--teal-d);transform:translateY(-1px)}
+.btn-primary.btn-sm{padding:7px 14px;font-size:12px}
+.btn-outline{background:transparent;border:1.5px solid var(--teal);color:var(--teal);border-radius:10px;padding:9px 18px;font-family:var(--font);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
+.btn-outline:hover{background:var(--teal-l)}
+.btn-outline.danger{border-color:var(--red);color:var(--red)}.btn-outline.danger:hover{background:var(--red-l)}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-2);border-radius:10px;padding:9px 18px;font-family:var(--font);font-size:13px;cursor:pointer;transition:all .2s}
+.btn-ghost:hover{background:var(--bg)}
+.btn-danger{background:var(--red);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-danger:hover{background:#b83a3a}
+.btn-warn{background:var(--amber);color:#fff;border:none;border-radius:10px;padding:10px 20px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;transition:all .2s}
+.btn-warn:hover{background:#a36200}
+.btn-icon{width:34px;height:34px;border-radius:8px;border:1px solid var(--border);background:var(--bg);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .2s}
+.btn-icon:hover{background:var(--card);border-color:var(--teal)}
+.btn-icon.danger:hover{background:var(--red-l);border-color:var(--red)}
+.btn-wa{background:#25d366;color:#fff;border:none;border-radius:8px;padding:7px 14px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-decoration:none;transition:background .2s}
+.btn-wa:hover{background:#1da851}
+.btn-email{background:var(--blue-l);color:var(--blue);border:none;border-radius:8px;padding:7px 14px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+.btn-email:hover{background:#d0e5f8}
+.btn-sms{background:var(--purple-l);color:var(--purple);border:none;border-radius:8px;padding:7px 14px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+
+/* MODALS */
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(3px)}
+.modal-backdrop.open{display:flex}
+.modal{background:var(--card);border-radius:20px;width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 24px 80px rgba(0,0,0,.25);animation:slideUp .25s cubic-bezier(.34,1.56,.64,1)}
+.modal-lg{max-width:740px}.modal-xl{max-width:920px}.modal-sm{max-width:440px}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+.modal-title{font-size:18px;font-weight:800;color:var(--text);flex:1}
+.modal-close{width:32px;height:32px;border-radius:8px;border:none;background:var(--bg);cursor:pointer;font-size:14px;color:var(--text-2);transition:background .2s}
+.modal-close:hover{background:var(--border)}
+.modal-body{padding:22px 24px;overflow-y:auto;flex:1}
+.modal-footer{padding:16px 24px;border-top:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap}
+
+/* FORMS */
+.form-section{margin-bottom:20px;padding:18px;background:var(--bg);border-radius:12px;border:1px solid var(--border)}
+.form-section-title{font-size:13px;font-weight:800;color:var(--teal);text-transform:uppercase;letter-spacing:.04em;margin-bottom:14px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.span-2{grid-column:span 2}.form-group.span-3{grid-column:span 3}
+.form-group label{font-size:13px;font-weight:600;color:var(--text-2)}
+.form-group input,.form-group select,.form-group textarea{padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:14px;color:var(--text);background:var(--card);outline:none;direction:rtl;transition:border-color .2s;width:100%}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal)}
+.form-group textarea{resize:vertical}
+.required{color:var(--red)}
+
+/* INSTALLMENT PREVIEW */
+.installment-preview{margin-top:14px;padding:14px;background:var(--card);border-radius:10px;border:1.5px solid var(--teal-m)}
+.preview-title{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:10px}
+.preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.preview-item{padding:10px;background:var(--teal-l);border-radius:8px;text-align:center;border:1px solid var(--teal-m)}
+.preview-item-num{font-size:10px;color:var(--teal-d);margin-bottom:2px}
+.preview-item-amt{font-size:13px;font-weight:700;color:var(--teal)}
+.preview-item-date{font-size:10px;color:var(--text-3);margin-top:2px}
+.preview-summary{display:flex;gap:16px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--teal-m);margin-top:10px}
+.preview-summary-item{font-size:12px;color:var(--text-2)}
+.preview-summary-item strong{color:var(--teal)}
+
+/* INCREMENT ROWS */
+.increment-row{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;align-items:center;margin-bottom:8px}
+.increment-row input{padding:8px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;color:var(--text);background:var(--card);outline:none;direction:rtl}
+.increment-row input:focus{border-color:var(--teal)}
+
+/* SIGNATURE PAD */
+.sig-canvas-wrap{border:2px dashed var(--border);border-radius:10px;background:#fafaf8;overflow:hidden;cursor:crosshair;position:relative}
+.sig-canvas-wrap canvas{display:block;width:100%;touch-action:none}
+.sig-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:13px;pointer-events:none}
+.sig-actions{display:flex;gap:8px;margin-top:8px}
+
+/* UPLOAD */
+.upload-area{border:2px dashed var(--border);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg)}
+.upload-area:hover{border-color:var(--teal);background:var(--teal-l)}
+.upload-icon{font-size:24px;margin-bottom:4px}
+.upload-text{font-size:12px;color:var(--text-3)}
+.upload-area.has-file{border-color:var(--teal);background:var(--teal-l)}
+.upload-area.has-file .upload-text{color:var(--teal);font-weight:600}
+
+/* DELETE WARNING */
+.delete-warning{text-align:center;padding:10px 0 20px}
+.delete-icon{font-size:48px;margin-bottom:14px}
+.delete-warning p{font-size:15px;color:var(--text-2);line-height:1.6}
+
+/* SETTINGS */
+.settings-section{background:var(--card);border-radius:var(--r-l);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+
+/* FINANCE TABS */
+.finance-tabs{display:flex;gap:4px;padding:4px;background:var(--bg);border-radius:12px;border:1px solid var(--border);margin-bottom:20px;flex-wrap:wrap}
+.finance-tab{padding:8px 18px;border-radius:10px;border:none;background:transparent;font-family:var(--font);font-size:13px;font-weight:600;color:var(--text-2);cursor:pointer;transition:all .2s}
+.finance-tab.active{background:var(--card);color:var(--teal);box-shadow:var(--shadow)}
+
+/* PAYMENT ROWS */
+.payment-row{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--border)}
+.payment-row:last-child{border-bottom:none}
+.payment-icon{width:36px;height:36px;border-radius:10px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.payment-info,.payment-desc{flex:1}
+.payment-desc{font-size:13px;font-weight:600;color:var(--text)}
+.payment-sub{font-size:11px;color:var(--text-3);margin-top:2px}
+.payment-amount{font-size:15px;font-weight:700;color:var(--green)}
+
+/* TERMINATED */
+.contract-card.terminated{border-color:var(--red);opacity:.87}
+.terminated-banner{background:var(--red-l);border-bottom:1px solid var(--red);padding:8px 20px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--red);font-weight:600}
+.btn-terminate{background:#fef0e6;color:#c55000;border:1px solid #f0a060;border-radius:8px;padding:7px 14px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all .2s}
+.btn-terminate:hover{background:#fde0c0;border-color:#c55000}
+
+/* SIG PAD */
+.sig-canvas-wrap{border:2px dashed var(--border);border-radius:10px;background:#fafaf8;overflow:hidden;cursor:crosshair;position:relative}
+.sig-canvas-wrap canvas{display:block;width:100%;touch-action:none}
+.sig-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:13px;pointer-events:none}
+
+/* CONTRACT PRINT */
+@media print{body>*:not(#print-area){display:none!important}#print-area{display:block!important;position:static}.no-print{display:none!important}}
+#print-area{display:none}
+
+/* */
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--text);color:#fff;padding:12px 24px;border-radius:30px;font-size:14px;font-weight:500;opacity:0;transition:all .3s;z-index:9999;pointer-events:none;white-space:nowrap}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.success{background:var(--teal)}.toast.error{background:var(--red)}
+
+/* EMPTY */
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-3)}
+.empty-state-icon{font-size:56px;margin-bottom:16px;opacity:.4}
+.empty-state-msg{font-size:15px}
+
+/* ===================== CONTRACT PRINT TEMPLATE ===================== */
+#print-contract-overlay{display:none;position:fixed;inset:0;z-index:8000;background:#fff;overflow-y:auto}
+.cprint{font-family:'Cairo','Tajawal',Arial,sans-serif;direction:rtl;color:#000;background:#fff;max-width:210mm;margin:0 auto;padding:15mm 18mm 20mm}
+
+/* Contract header */
+.cp-masthead{text-align:center;margin-bottom:18px;padding-bottom:14px;border-bottom:3px double #000}
+.cp-title{font-size:26px;font-weight:900;letter-spacing:2px;margin-bottom:0}
+
+/* Field rows */
+.cp-field-row{display:flex;align-items:baseline;margin-bottom:7px;font-size:13.5px;line-height:1.4}
+.cp-label{font-weight:700;flex-shrink:0;margin-left:6px}
+.cp-value{border-bottom:1px solid #333;flex:1;min-height:20px;padding:0 4px;font-size:13.5px}
+.cp-indent{padding-right:20px}
+
+/* Rent schedule table */
+.cp-schedule-block{margin:8px 0 8px 0;font-size:13px}
+.cp-schedule-row{display:flex;align-items:baseline;margin-bottom:4px;padding-right:20px}
+.cp-schedule-num{font-weight:700;margin-left:6px;flex-shrink:0}
+.cp-schedule-text{flex:1}
+
+/* Section headings */
+.cp-section-title{font-size:15px;font-weight:900;text-align:center;margin:16px 0 10px;text-decoration:underline}
+
+/* Clauses */
+.cp-clauses{font-size:13px;line-height:1.9}
+.cp-clause{display:flex;margin-bottom:10px;align-items:flex-start}
+.cp-clause-label{font-weight:900;flex-shrink:0;margin-left:8px;min-width:46px}
+.cp-clause-text{flex:1;text-align:justify}
+
+/* Additional conditions */
+.cp-extra-title{font-size:13.5px;font-weight:700;margin:14px 0 6px}
+.cp-extra-line{display:flex;align-items:baseline;margin-bottom:6px;font-size:13px}
+.cp-extra-num{font-weight:700;margin-left:6px;flex-shrink:0}
+.cp-extra-val{border-bottom:1px solid #555;flex:1;min-height:18px;padding:0 4px}
+
+/* Page break */
+.cp-page-break{page-break-after:always;break-after:page;height:0;border:none}
+
+/* Agreement line */
+.cp-agreement{font-size:13px;margin:16px 0;text-align:center;font-weight:600}
+
+/* Signature section */
+.cp-sig-section{margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px}
+.cp-sig-box{text-align:center}
+.cp-sig-label{font-size:12.5px;font-weight:700;margin-bottom:6px;border-bottom:1.5px solid #333;padding-bottom:4px}
+.cp-sig-space{height:70px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:4px}
+.cp-sig-name{font-size:11px;color:#444;margin-top:4px;border-top:1px solid #aaa;padding-top:3px}
+
+/* Print controls */
+.print-controls{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:8001;background:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.15)}
+
+@media print{
+  .print-controls,#print-contract-overlay .print-controls{display:none!important}
+  #print-contract-overlay{position:absolute}
+  body>*:not(#print-contract-overlay){display:none!important}
+  #print-contract-overlay{display:block!important}
+  .cprint{padding:10mm 15mm}
+  @page{size:A4;margin:0}
+}
+
+/* RESPONSIVE */
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}.props-overview{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.sidebar{transform:translateX(100%)}.sidebar.open{transform:translateX(0)}.sidebar-overlay.show{display:block}.topbar{display:flex}.main-content{margin-right:0;padding:80px 16px 40px}.contract-meta{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.stats-grid{grid-template-columns:1fr 1fr}.cards-grid{grid-template-columns:1fr}.form-grid,.form-grid-3{grid-template-columns:1fr}.form-group.span-2,.form-group.span-3{grid-column:span 1}.increment-row{grid-template-columns:1fr 1fr}.contract-meta{grid-template-columns:1fr 1fr}.page-title{font-size:20px}.modal{border-radius:16px 16px 0 0}.modal-backdrop{align-items:flex-end;padding:0}.preview-grid{grid-template-columns:repeat(2,1fr)}.cp-sig-section{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<!-- PRINT CONTRACT OVERLAY -->
+<div id="print-contract-overlay">
+  <div class="print-controls">
+    <button class="btn-primary" onclick="window.print()">🖨 طباعة</button>
+    <button class="btn-ghost" onclick="closePrintView()">✕ إغلاق</button>
+  </div>
+  <div class="cprint" id="contract-print-content"></div>
+</div>
+
+<!-- LOGIN -->
+<div class="login-screen" id="login-screen">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-brand-icon">🏛</div>
+      <div class="login-brand-name">عقاراتي</div>
+      <div class="login-brand-sub">نظام إدارة العقارات · الأردن</div>
+    </div>
+    <div id="login-form-wrap">
+      <h2 class="login-title">تسجيل الدخول</h2>
+      <div class="login-field"><label>اسم المستخدم</label><input type="text" id="login-username" placeholder="أدخل اسم المستخدم" autocomplete="username"></div>
+      <div class="login-field"><label>كلمة المرور</label>
+        <div class="password-wrap"><input type="password" id="login-password" placeholder="أدخل كلمة المرور"><button class="toggle-pass" onclick="togglePassword('login-password',this)" type="button">👁</button></div>
+      </div>
+      <div class="login-error" id="login-error"></div>
+      <button class="btn-login" onclick="doLogin()">دخول ←</button>
+      <button class="btn-forgot" onclick="showForgotPassword()">نسيت كلمة المرور؟</button>
+    </div>
+    <div id="forgot-form-wrap" style="display:none">
+      <h2 class="login-title">استعادة كلمة المرور</h2>
+      <p class="forgot-desc">سيتم إرسال رابط الاستعادة إلى البريد الإلكتروني المسجل.</p>
+      <div class="login-field"><label>البريد الإلكتروني</label><input type="email" id="forgot-email" placeholder="أدخل بريدك الإلكتروني"></div>
+      <div class="login-error" id="forgot-error"></div>
+      <div class="login-success" id="forgot-success"></div>
+      <button class="btn-login" onclick="doForgotPassword()">إرسال رابط الاستعادة</button>
+      <button class="btn-forgot" onclick="showLogin()">← العودة لتسجيل الدخول</button>
+    </div>
+    <div class="login-footer">جميع الحقوق محفوظة © 2025 — عقاراتي</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app-wrapper" id="app-wrapper" style="display:none">
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand"><div class="brand-icon">🏛</div><div><div class="brand-name">عقاراتي</div><div class="brand-sub">إدارة العقارات · الأردن</div></div></div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')"><span class="nav-icon">◈</span><span>لوحة التحكم</span></a>
+    <a class="nav-item" data-page="properties" onclick="navigate('properties')"><span class="nav-icon">⬡</span><span>العقارات</span></a>
+    <a class="nav-item" data-page="tenants" onclick="navigate('tenants')"><span class="nav-icon">◉</span><span>المستأجرون</span></a>
+    <a class="nav-item" data-page="contracts" onclick="navigate('contracts')"><span class="nav-icon">◷</span><span>العقود</span></a>
+    <a class="nav-item" data-page="finance" onclick="navigate('finance')"><span class="nav-icon">◈</span><span>المالية</span></a>
+    <a class="nav-item" data-page="notifications" onclick="navigate('notifications')"><span class="nav-icon">◎</span><span>الإشعارات</span><span class="nav-badge" id="notif-badge"></span></a>
+    <a class="nav-item" data-page="settings" onclick="navigate('settings')"><span class="nav-icon">⚙</span><span>الإعدادات</span></a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="owner-card">
+      <div class="owner-avatar">هع</div>
+      <div style="flex:1;min-width:0"><div class="owner-name">هيثم عيسى</div><div class="owner-role">مالك العقارات</div></div>
+      <button class="logout-btn" onclick="doLogout()">⏻</button>
+    </div>
+  </div>
+</aside>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleSidebar()">☰</button>
+  <div class="topbar-brand">🏛 عقاراتي</div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="topbar-notif" onclick="navigate('notifications')">🔔<span class="topbar-badge" id="topbar-badge"></span></div>
+    <button class="menu-btn" onclick="doLogout()" style="font-size:16px">⏻</button>
+  </div>
+</header>
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+<main class="main-content">
+
+  <!-- DASHBOARD -->
+  <div class="page active" id="page-dashboard">
+    <div class="page-header"><h1 class="page-title">لوحة التحكم</h1><div class="page-date" id="current-date"></div></div>
+    <div class="stats-grid" id="dashboard-stats"></div>
+    <div id="dashboard-alerts"></div>
+    <div class="dashboard-grid">
+      <div class="card"><div class="card-header"><h3>الإيرادات السنوية حسب العقار</h3></div><div class="chart-wrap"><div class="chart-bars" id="revenue-chart"></div><div class="chart-labels" id="chart-labels"></div></div></div>
+      <div class="card"><div class="card-header"><h3>الأقساط القادمة</h3></div><div class="transactions-list" id="transactions-list"></div></div>
+    </div>
+    <div class="card" style="margin-top:20px"><div class="card-header"><h3>نظرة عامة على العقارات</h3><button class="btn-primary btn-sm" onclick="navigate('properties')">عرض الكل</button></div><div class="props-overview" id="props-overview"></div></div>
+  </div>
+
+  <!-- PROPERTIES -->
+  <div class="page" id="page-properties">
+    <div class="page-header"><h1 class="page-title">العقارات</h1><button class="btn-primary" onclick="openModal('property-modal')">+ إضافة عقار</button></div>
+    <div class="filters-bar">
+      <input type="text" class="search-input" placeholder="ابحث عن عقار..." id="prop-search" oninput="renderProperties()">
+      <div class="filter-pills"><button class="pill active" onclick="setFilter('prop','الكل',this)">الكل</button><button class="pill" onclick="setFilter('prop','مؤجر',this)">مؤجر</button><button class="pill" onclick="setFilter('prop','شاغر',this)">شاغر</button><button class="pill" onclick="setFilter('prop','صيانة',this)">صيانة</button></div>
+    </div>
+    <div class="cards-grid" id="properties-grid"></div>
+  </div>
+
+  <!-- TENANTS -->
+  <div class="page" id="page-tenants">
+    <div class="page-header"><h1 class="page-title">المستأجرون</h1><button class="btn-primary" onclick="openModal('tenant-modal')">+ إضافة مستأجر</button></div>
+    <div class="filters-bar"><input type="text" class="search-input" placeholder="ابحث عن مستأجر..." id="tenant-search" oninput="renderTenants()"></div>
+    <div class="cards-grid" id="tenants-grid"></div>
+  </div>
+
+  <!-- CONTRACTS -->
+  <div class="page" id="page-contracts">
+    <div class="page-header"><h1 class="page-title">العقود الإيجارية</h1><button class="btn-primary" onclick="openModal('contract-modal')">+ عقد جديد</button></div>
+    <div class="filters-bar">
+      <div class="filter-pills">
+        <button class="pill active" onclick="setFilter('contract','الكل',this)">الكل</button>
+        <button class="pill" onclick="setFilter('contract','نشط',this)">نشط</button>
+        <button class="pill" onclick="setFilter('contract','مفتوح',this)">مفتوح</button>
+        <button class="pill" onclick="setFilter('contract','ينتهي قريباً',this)">ينتهي قريباً</button>
+        <button class="pill" onclick="setFilter('contract','منتهي',this)">منتهي</button>
+        <button class="pill" onclick="setFilter('contract','مُنهى',this)">مُنهى</button>
+      </div>
+    </div>
+    <div class="contracts-list" id="contracts-list"></div>
+  </div>
+
+  <!-- FINANCE -->
+  <div class="page" id="page-finance">
+    <div class="page-header"><h1 class="page-title">الإدارة المالية</h1>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="openModal('payment-modal')">+ تسجيل دفعة واردة</button>
+        <button class="btn-outline" onclick="openModal('expense-modal')">+ مصروف</button>
+      </div>
+    </div>
+    <div class="stats-grid" id="finance-stats"></div>
+    <div class="finance-tabs">
+      <button class="finance-tab active" onclick="setFinanceTab('payments',this)">💰 الدفعات الواردة</button>
+      <button class="finance-tab" onclick="setFinanceTab('expenses',this)">📤 المصاريف</button>
+      <button class="finance-tab" onclick="setFinanceTab('summary',this)">📊 ملخص الإيرادات</button>
+    </div>
+    <div id="finance-payments-tab"><div class="card"><div class="card-header"><h3>سجل الدفعات الواردة</h3><span id="payments-total-badge" style="font-size:13px;color:var(--green);font-weight:700"></span></div><div id="payments-list"></div></div></div>
+    <div id="finance-expenses-tab" style="display:none"><div class="card"><div class="card-header"><h3>الضرائب والمصاريف</h3></div><div id="expenses-list"></div></div></div>
+    <div id="finance-summary-tab" style="display:none"><div class="card"><div class="card-header"><h3>توزيع الإيرادات حسب العقار</h3></div><div id="revenue-breakdown"></div></div></div>
+  </div>
+
+  <!-- NOTIFICATIONS -->
+  <div class="page" id="page-notifications">
+    <div class="page-header"><h1 class="page-title">الإشعارات والتنبيهات</h1></div>
+    <div id="notifications-content"></div>
+  </div>
+
+  <!-- SETTINGS PAGE -->
+  <div class="page" id="page-settings">
+    <div class="page-header"><h1 class="page-title">⚙ الإعدادات</h1></div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><h3>📝 الشروط الإضافية المحفوظة</h3><button class="btn-primary btn-sm" onclick="addSavedCondition()">+ إضافة شرط</button></div>
+      <div style="padding:16px 22px">
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:14px">الشروط المضافة هنا ستظهر كخيارات جاهزة عند إنشاء العقد في قسم الشروط الإضافية.</p>
+        <div id="saved-conditions-list"></div>
+        <button class="btn-ghost" style="margin-top:10px;font-size:12px" onclick="addSavedCondition()">+ إضافة شرط جديد</button>
+      </div>
+    </div>
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-header"><h3>✍ إدارة التوقيع</h3></div>
+      <div style="padding:16px 22px">
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:12px">التوقيع المحفوظ يُستخدم تلقائياً في جميع العقود المطبوعة.</p>
+        <div id="settings-sig-preview" style="margin-bottom:12px;display:none">
+          <p style="font-size:12px;color:var(--text-2);margin-bottom:6px">التوقيع الحالي:</p>
+          <img id="settings-sig-img" style="max-height:80px;border:1px solid var(--border);border-radius:8px;padding:6px;background:#fafaf8">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn-primary" onclick="openModal('sig-modal')">✍ رسم/تحديث التوقيع</button>
+          <button class="btn-ghost" onclick="clearSigStorage();renderSettings();showToast('تم حذف التوقيع','success')">🗑 حذف التوقيع</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Backup & Recovery -->
+    <div class="card">
+      <div class="card-header"><h3>💾 النسخ الاحتياطي والاستعادة</h3></div>
+      <div style="padding:20px 22px">
+        <p style="font-size:13px;color:var(--text-2);margin-bottom:20px;line-height:1.7">يمكنك تصدير جميع بيانات النظام (العقارات، المستأجرون، العقود، المصاريف، الدفعات) إلى ملف JSON لحفظها. ويمكنك استعادتها لاحقاً من نفس الملف.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <!-- Export -->
+          <div style="padding:18px;background:var(--green-l);border-radius:12px;border:1px solid #b3dfc5">
+            <div style="font-size:15px;font-weight:700;color:var(--green);margin-bottom:8px">📤 تصدير البيانات</div>
+            <p style="font-size:12px;color:var(--text-2);margin-bottom:14px;line-height:1.6">تحميل نسخة احتياطية كاملة من جميع البيانات بصيغة JSON.</p>
+            <button class="btn-primary" style="background:var(--green);width:100%" onclick="exportAllData()">💾 تصدير النسخة الاحتياطية</button>
+          </div>
+          <!-- Import -->
+          <div style="padding:18px;background:var(--blue-l);border-radius:12px;border:1px solid #b3d4f0">
+            <div style="font-size:15px;font-weight:700;color:var(--blue);margin-bottom:8px">📥 استيراد البيانات</div>
+            <p style="font-size:12px;color:var(--text-2);margin-bottom:14px;line-height:1.6">استعادة البيانات من ملف نسخة احتياطية. <strong style="color:var(--red)">سيتم استبدال البيانات الحالية.</strong></p>
+            <div class="upload-area" style="padding:10px" onclick="document.getElementById('import-file').click()">
+              <div style="font-size:13px;color:var(--blue);font-weight:600">📂 اختر ملف النسخة الاحتياطية (.json)</div>
+              <input type="file" id="import-file" accept=".json" style="display:none" onchange="importAllData(this)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Excel Export -->
+        <div style="margin-top:16px;padding:18px;background:var(--amber-l);border-radius:12px;border:1px solid #f0d080">
+          <div style="font-size:15px;font-weight:700;color:var(--amber);margin-bottom:8px">📊 تصدير إلى Excel</div>
+          <p style="font-size:12px;color:var(--text-2);margin-bottom:14px;line-height:1.6">تصدير جداول البيانات (العقود، الدفعات، المصاريف) بصيغة CSV قابلة للفتح في Excel.</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn-outline" style="border-color:var(--amber);color:var(--amber)" onclick="exportCSV('contracts')">📋 تصدير العقود</button>
+            <button class="btn-outline" style="border-color:var(--amber);color:var(--amber)" onclick="exportCSV('payments')">💰 تصدير الدفعات</button>
+            <button class="btn-outline" style="border-color:var(--amber);color:var(--amber)" onclick="exportCSV('expenses')">📤 تصدير المصاريف</button>
+            <button class="btn-outline" style="border-color:var(--amber);color:var(--amber)" onclick="exportCSV('all')">📦 تصدير الكل (CSV)</button>
+          </div>
+        </div>
+
+        <!-- Danger zone -->
+        <div style="margin-top:16px;padding:14px;background:var(--red-l);border-radius:10px;border:1px solid #f0b0b0">
+          <div style="font-size:13px;font-weight:700;color:var(--red);margin-bottom:6px">⚠ منطقة الخطر</div>
+          <button class="btn-ghost" style="font-size:12px;border-color:var(--red);color:var(--red)" onclick="confirmClearAllData()">🗑 حذف جميع البيانات</button>
+        </div>
+
+        <div id="backup-status" style="margin-top:12px;font-size:12px;color:var(--teal);display:none"></div>
+      </div>
+    </div>
+  </div>
+
+
+</main>
+</div><!-- /app-wrapper -->
+
+<!-- ===== MODALS ===== -->
+
+<!-- Property Modal -->
+<div class="modal-backdrop" id="property-modal">
+  <div class="modal">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('property-modal')">✕</button><h2 class="modal-title" id="property-modal-title">إضافة عقار جديد</h2></div>
+    <div class="modal-body">
+      <input type="hidden" id="prop-id">
+      <div class="form-grid">
+        <div class="form-group span-2"><label>اسم العقار <span class="required">*</span></label><input type="text" id="prop-name" placeholder="اسم العقار"></div>
+        <div class="form-group"><label>النوع</label><select id="prop-type"><option>شقة</option><option>فيلا</option><option>محل تجاري</option><option>مكتب</option><option>أرض</option><option>مستودع</option></select></div>
+        <div class="form-group"><label>المحافظة</label><select id="prop-gov"><option>عمّان</option><option>إربد</option><option>الزرقاء</option><option>السلط</option><option>العقبة</option><option>جرش</option><option>عجلون</option><option>مادبا</option><option>الكرك</option></select></div>
+        <div class="form-group"><label>الحي</label><input type="text" id="prop-district" placeholder="الحي / المنطقة"></div>
+        <div class="form-group"><label>رقم الحوض</label><input type="text" id="prop-basin" placeholder="رقم الحوض"></div>
+        <div class="form-group"><label>رقم القطعة</label><input type="text" id="prop-parcel" placeholder="رقم القطعة"></div>
+        <div class="form-group"><label>رقم البناية</label><input type="text" id="prop-building" placeholder="رقم البناية"></div>
+        <div class="form-group span-2"><label>العنوان التفصيلي</label><input type="text" id="prop-address" placeholder="الشارع، الحي، رقم البناية"></div>
+        <div class="form-group"><label>المساحة (م²)</label><input type="number" id="prop-area" placeholder="120"></div>
+        <div class="form-group"><label>رقم الشقة / المحل</label><input type="text" id="prop-unit" placeholder="رقم الوحدة"></div>
+        <div class="form-group span-2"><label>ملاحظات</label><textarea id="prop-notes" rows="2" placeholder="ملاحظات..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('property-modal')">إلغاء</button><button class="btn-primary" onclick="saveProperty()">حفظ العقار</button></div>
+  </div>
+</div>
+
+<!-- Tenant Modal -->
+<div class="modal-backdrop" id="tenant-modal">
+  <div class="modal">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('tenant-modal')">✕</button><h2 class="modal-title" id="tenant-modal-title">إضافة مستأجر جديد</h2></div>
+    <div class="modal-body">
+      <input type="hidden" id="tenant-id">
+      <div class="form-grid">
+        <div class="form-group span-2"><label>الاسم الكامل <span class="required">*</span></label><input type="text" id="tenant-name" placeholder="الاسم الثلاثي أو الرباعي"></div>
+        <div class="form-group"><label>رقم الهاتف</label><input type="tel" id="tenant-phone" placeholder="07xxxxxxxx"></div>
+        <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="tenant-email" placeholder="email@example.com"></div>
+        <div class="form-group"><label>رقم الهوية الوطنية</label><input type="text" id="tenant-nid" placeholder="9 أرقام"></div>
+        <div class="form-group"><label>النشاط التجاري</label><input type="text" id="tenant-notes" placeholder="محل ملابس، قرطاسية..."></div>
+        <div class="form-group span-2"><label>مستأجر إضافي (شريك) — الاسم ورقم الهوية</label><input type="text" id="tenant-partner" placeholder="الاسم (رقم الهوية)"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('tenant-modal')">إلغاء</button><button class="btn-primary" onclick="saveTenant()">حفظ المستأجر</button></div>
+  </div>
+</div>
+
+<!-- Contract Modal — V4 Full Template -->
+<div class="modal-backdrop" id="contract-modal">
+  <div class="modal modal-xl">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('contract-modal')">✕</button><h2 class="modal-title" id="contract-modal-title">إنشاء عقد إيجار جديد</h2></div>
+    <div class="modal-body">
+      <input type="hidden" id="contract-id">
+
+      <div class="form-section">
+        <div class="form-section-title">📋 بيانات العقد الأساسية</div>
+        <div class="form-grid">
+          <div class="form-group"><label>رقم العقد</label><input type="text" id="contract-num" placeholder="تلقائي إذا تُرك فارغاً"></div>
+          <div class="form-group"><label>مدينة / مكان التوقيع</label><input type="text" id="contract-city" placeholder="عمّان" value="عمّان"></div>
+          <div class="form-group"><label>العقار <span class="required">*</span></label><select id="contract-prop" onchange="autoFillFromProp()"></select></div>
+          <div class="form-group"><label>المستأجر <span class="required">*</span></label><select id="contract-tenant"></select></div>
+        </div>
+      </div>
+
+      <div class="form-section" style="background:var(--teal-l);border-color:var(--teal-m)">
+        <div class="form-section-title" style="color:var(--teal-d)">🏢 موقع المأجور — مُحمَّل من بيانات العقار</div>
+        <div id="contract-loc-preview" style="font-size:13px;color:var(--text-2);padding:4px 0;min-height:24px">اختر عقاراً أعلاه لعرض بيانات الموقع تلقائياً</div>
+        <div class="form-grid" style="margin-top:12px">
+          <div class="form-group span-2"><label>كيفية استعمال المأجور (الغرض)</label><input type="text" id="contract-purpose" placeholder="محل تجاري لبيع الملابس / سكني / مستودع..."></div>
+          <div class="form-group span-2"><label>توابع المأجور (ما يُسلَّم مع العقار)</label><input type="text" id="contract-accessories" placeholder="مثال: مفاتيح، تجهيزات المطبخ، أجهزة التكييف..."></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📅 مدة الإيجار والبدل</div>
+        <div class="form-grid">
+          <div class="form-group">
+          <label>تاريخ ابتداء الإيجار <span class="required">*</span></label>
+          <input type="date" id="contract-start" onchange="autoCalcPayDates();updateDateDisplay('contract-start','contract-start-display')">
+          <div id="contract-start-display" style="font-size:11px;color:var(--teal);margin-top:4px;font-weight:600"></div>
+        </div>
+          <div class="form-group">
+          <label>تاريخ الانتهاء <span style="font-size:10px;color:var(--text-3)">(فارغ = مفتوح)</span></label>
+          <input type="date" id="contract-end" onchange="updateInstallmentPreview();updateDateDisplay('contract-end','contract-end-display')">
+          <div id="contract-end-display" style="font-size:11px;color:var(--teal);margin-top:4px;font-weight:600"></div>
+        </div>
+          <div class="form-group"><label>مدة الإيجار (وصفية)</label><input type="text" id="contract-duration-text" placeholder="مثال: سنة واحدة قابلة للتجديد"></div>
+          <div class="form-group"><label>الإيجار السنوي (د.أ) <span class="required">*</span></label><input type="number" id="contract-rent" placeholder="0" oninput="updateInstallmentPreview()"></div>
+          <div class="form-group"><label>الإيجار بالكلمات</label><input type="text" id="contract-rent-words" placeholder="مثال: ستة آلاف وتسعمائة وستة وتسعين دينار"></div>
+          <div class="form-group"><label>مبلغ الوديعة (د.أ)</label><input type="number" id="contract-deposit" placeholder="0"></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📅 نظام الأقساط ومواعيد الدفع</div>
+        <div class="form-grid">
+          <div class="form-group"><label>عدد الأقساط سنوياً <span class="required">*</span></label>
+            <select id="contract-installments" onchange="autoCalcPayDates()">
+              <option value="1">مرة واحدة سنوياً</option><option value="2">مرتان (كل 6 أشهر)</option><option value="4">4 مرات (كل 3 أشهر)</option><option value="12">شهرياً</option>
+            </select>
+          </div>
+          <div class="form-group"><label>الضريبة السنوية (د.أ)</label><input type="number" id="contract-tax" placeholder="0" step="0.01"></div>
+          <div class="form-group span-2"><label>مواعيد الاستحقاق <span style="font-size:10px;color:var(--text-3)">(افصل بفاصلة)</span></label><input type="text" id="contract-pay-dates" placeholder="1 يوليو، 1 يناير" oninput="this._manuallyEdited=true;updateInstallmentPreview()"></div>
+        </div>
+        <div class="installment-preview" id="installment-preview" style="display:none"><div class="preview-title">معاينة جدول الأقساط</div><div id="preview-content"></div></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📈 جدول زيادات الإيجار</div>
+        <!-- Increment controls row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;align-items:end">
+          <div class="form-group">
+            <label>نسبة الزيادة</label>
+            <select id="contract-incr-pct" onchange="autoGenSchedule()" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:14px;width:100%;background:var(--card);direction:rtl">
+              <option value="">— بدون زيادة —</option>
+              <option value="5">5%</option><option value="10">10%</option><option value="15">15%</option><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="35">35%</option><option value="40">40%</option><option value="45">45%</option><option value="50">50%</option><option value="55">55%</option><option value="60">60%</option><option value="65">65%</option><option value="70">70%</option><option value="75">75%</option><option value="80">80%</option><option value="85">85%</option><option value="90">90%</option><option value="95">95%</option><option value="100">100%</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>كل عدد من السنوات</label>
+            <select id="contract-incr-yrs" onchange="autoGenSchedule()" style="padding:10px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:14px;width:100%;background:var(--card);direction:rtl">
+              <option value="1">كل سنة</option><option value="2">كل سنتين</option><option value="3" selected>كل 3 سنوات</option><option value="5">كل 5 سنوات</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>وصف الزيادة (يظهر في العقد)</label>
+            <input type="text" id="contract-increment" placeholder="مثال: 15% كل 3 سنوات" readonly style="background:var(--bg);cursor:default">
+          </div>
+        </div>
+        <input type="hidden" id="contract-original-rent">
+        <!-- مراحل الإيجار -->
+        <div style="border-top:1px solid var(--border);padding-top:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-size:12px;font-weight:700;color:var(--text-2)">مراحل الإيجار التفصيلية</span>
+            <div style="display:flex;gap:6px">
+              <button type="button" class="btn-primary btn-sm" onclick="autoGenSchedule()">⚡ توليد تلقائي</button>
+              <button type="button" class="btn-ghost" style="font-size:11px;padding:4px 10px" onclick="addIncrementRow()">+ إضافة يدوي</button>
+            </div>
+          </div>
+          <div id="increment-rows"></div>
+          <div id="increment-preview" style="display:none;margin-top:8px;padding:10px;background:var(--amber-l);border-radius:8px;border:1px solid var(--amber-m);font-size:12px;color:var(--amber);line-height:1.8"></div>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📝 الشروط الإضافية</div>
+        <div style="margin-bottom:10px">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-size:12px;font-weight:700;color:var(--text-2)">شروط إضافية تُدرج في العقد</span>
+            <button type="button" class="btn-ghost" style="font-size:11px;padding:4px 10px" onclick="addExtraConditionRow()">+ إضافة شرط</button>
+          </div>
+          <div id="extra-conditions-rows"></div>
+        </div>
+        <div class="form-group"><label>ملاحظات إضافية</label><textarea id="contract-notes" rows="2" placeholder="أي ملاحظات خاصة..."></textarea></div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">✍ توقيع المالك</div>
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:12px">ارسم توقيعك أدناه — سيظهر على العقد المطبوع. يمكنك حفظه للاستخدام التلقائي في العقود القادمة.</p>
+        <div id="sig-status-banner" style="display:none;padding:8px 12px;background:var(--teal-l);border-radius:8px;margin-bottom:10px;font-size:12px;color:var(--teal);border:1px solid var(--teal-m)">✓ يوجد توقيع محفوظ — يمكنك رسم توقيع جديد لاستبداله أو الضغط على "استخدام التوقيع المحفوظ"</div>
+        <div class="sig-canvas-wrap" id="sig-wrap" style="height:150px">
+          <canvas id="sig-canvas" height="150"></canvas>
+          <div class="sig-placeholder" id="sig-placeholder">ارسم توقيعك هنا ✍</div>
+        </div>
+        <div class="sig-actions">
+          <button type="button" class="btn-ghost" style="font-size:12px;padding:6px 14px" onclick="clearSignature()">🗑 مسح</button>
+          <button type="button" class="btn-outline" style="font-size:12px;padding:6px 14px" onclick="saveSignatureOnly()">💾 حفظ للمستقبل</button>
+          <button type="button" id="use-saved-sig-btn" class="btn-primary btn-sm" style="font-size:12px" onclick="loadSavedSignature()" hidden>↩ استخدام المحفوظ</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <div class="form-section-title">📎 رفع نسخة العقد الموقّعة</div>
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:12px">بعد طباعة العقد وتوقيعه من الطرفين، ارفع النسخة الموقّعة هنا</p>
+        <div class="upload-area" onclick="document.getElementById('contract-file').click()">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text" id="contract-file-label">اضغط لرفع العقد الموقّع (PDF أو صورة)</div>
+          <input type="file" id="contract-file" accept=".pdf,image/*" style="display:none" onchange="handleFileUpload('contract-file','contract-file-label')">
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-ghost" onclick="closeModal('contract-modal')">إلغاء</button>
+      <button class="btn-outline" onclick="previewAndPrintContract()">🖨 معاينة وطباعة العقد</button>
+      <button class="btn-primary" onclick="saveContract()">💾 حفظ العقد</button>
+    </div>
+  </div>
+</div>
+
+<!-- Terminate Modal -->
+<div class="modal-backdrop" id="terminate-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('terminate-modal')">✕</button><h2 class="modal-title">🚫 إنهاء العقد</h2></div>
+    <div class="modal-body">
+      <input type="hidden" id="terminate-contract-id">
+      <div style="text-align:center;padding:8px 0 16px"><div style="font-size:40px;margin-bottom:10px">⚠️</div><p style="font-size:14px;color:var(--text-2);line-height:1.7" id="terminate-msg"></p></div>
+      <div class="form-group"><label>تاريخ الإنهاء <span class="required">*</span></label><input type="date" id="terminate-date"></div>
+      <div class="form-group" style="margin-top:12px"><label>سبب الإنهاء</label>
+        <select id="terminate-reason"><option value="mutual">اتفاق مشترك بين الطرفين</option><option value="tenant">طلب المستأجر</option><option value="owner">طلب المالك</option><option value="violation">مخالفة بنود العقد</option><option value="expire">انتهاء المدة</option><option value="other">سبب آخر</option></select>
+      </div>
+      <div class="form-group" style="margin-top:12px"><label>ملاحظات الإنهاء</label><textarea id="terminate-notes" rows="3" placeholder="تفاصيل إضافية..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('terminate-modal')">إلغاء</button><button class="btn-warn" onclick="confirmTerminate()">🚫 تأكيد الإنهاء</button></div>
+  </div>
+</div>
+
+<!-- Installment Schedule Modal -->
+<div class="modal-backdrop" id="schedule-modal">
+  <div class="modal modal-lg">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('schedule-modal')">✕</button><h2 class="modal-title">جدول الأقساط</h2></div>
+    <div class="modal-body" id="schedule-modal-content"></div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('schedule-modal')">إغلاق</button></div>
+  </div>
+</div>
+
+<!-- Payment Modal -->
+<div class="modal-backdrop" id="payment-modal">
+  <div class="modal">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('payment-modal')">✕</button><h2 class="modal-title">تسجيل دفعة واردة</h2></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="form-group span-2"><label>العقد / المستأجر <span class="required">*</span></label><select id="payment-contract"></select></div>
+        <div class="form-group"><label>نوع الدفعة</label><select id="payment-type"><option>إيجار دوري</option><option>وديعة</option><option>دفعة جزئية</option><option>دفعة متأخرة</option><option>أخرى</option></select></div>
+        <div class="form-group"><label>طريقة الدفع</label><select id="payment-method"><option>نقدي</option><option>تحويل بنكي</option><option>شيك</option><option>كي نت</option><option>أخرى</option></select></div>
+        <div class="form-group"><label>المبلغ (د.أ) <span class="required">*</span></label><input type="number" id="payment-amount" placeholder="0" step="0.01"></div>
+        <div class="form-group"><label>تاريخ الاستلام <span class="required">*</span></label><input type="date" id="payment-date"></div>
+        <div class="form-group span-2"><label>رقم الإيصال / المرجع</label><input type="text" id="payment-ref" placeholder="اختياري"></div>
+        <div class="form-group span-2"><label>ملاحظات</label><textarea id="payment-notes" rows="2" placeholder="تفاصيل..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('payment-modal')">إلغاء</button><button class="btn-primary" onclick="savePayment()">💾 تسجيل الدفعة</button></div>
+  </div>
+</div>
+
+<!-- Expense Modal -->
+<div class="modal-backdrop" id="expense-modal">
+  <div class="modal">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('expense-modal')">✕</button><h2 class="modal-title">تسجيل مصروف</h2></div>
+    <div class="modal-body">
+      <input type="hidden" id="expense-id">
+      <div class="form-grid">
+        <div class="form-group"><label>نوع المصروف</label><select id="expense-type"><option>ضريبة دخل عقاري</option><option>ضريبة خدمات بلدية</option><option>صيانة دورية</option><option>إصلاح طارئ</option><option>استبدال معدات</option><option>تأمين عقاري</option><option>رسوم ترخيص</option><option>أخرى</option></select></div>
+        <div class="form-group"><label>العقار المرتبط</label><select id="expense-prop"><option value="">عام</option></select></div>
+        <div class="form-group"><label>المبلغ (د.أ)</label><input type="number" id="expense-amount" placeholder="0"></div>
+        <div class="form-group"><label>التاريخ</label><input type="date" id="expense-date"></div>
+        <div class="form-group span-2"><label>ملاحظات</label><textarea id="expense-notes" rows="2" placeholder="تفاصيل..."></textarea></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('expense-modal')">إلغاء</button><button class="btn-primary" onclick="saveExpense()">تسجيل المصروف</button></div>
+  </div>
+</div>
+
+<!-- Delete Modal -->
+<div class="modal-backdrop" id="delete-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('delete-modal')">✕</button><h2 class="modal-title">تأكيد الحذف</h2></div>
+    <div class="modal-body"><div class="delete-warning"><div class="delete-icon">⚠</div><p id="delete-message">هل أنت متأكد؟</p></div></div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('delete-modal')">إلغاء</button><button class="btn-danger" id="delete-confirm-btn">حذف نهائياً</button></div>
+  </div>
+</div>
+
+<!-- Signature Manager Modal -->
+<div class="modal-backdrop" id="sig-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('sig-modal')">✕</button><h2 class="modal-title">✍ إدارة التوقيع</h2></div>
+    <div class="modal-body">
+      <p style="font-size:13px;color:var(--text-2);margin-bottom:14px">ارسم توقيعك أدناه — سيُستخدم تلقائياً في جميع العقود المطبوعة</p>
+      <div class="sig-canvas-wrap" style="height:150px"><canvas id="sig-canvas-mgr" height="150"></canvas><div class="sig-placeholder" id="sig-placeholder-mgr">ارسم توقيعك هنا ✍</div></div>
+      <div class="sig-actions"><button type="button" class="btn-ghost" style="font-size:12px;padding:6px 14px" onclick="clearSigMgr()">🗑 مسح</button></div>
+      <div id="current-sig-preview" style="margin-top:14px;display:none">
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:6px">التوقيع المحفوظ حالياً:</p>
+        <img id="current-sig-img" style="max-height:60px;border:1px solid var(--border);border-radius:8px;padding:4px;background:#fff" alt="توقيع محفوظ">
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('sig-modal')">إلغاء</button><button class="btn-danger" onclick="clearAllSignature()" style="font-size:12px;padding:9px 14px">🗑 حذف المحفوظ</button><button class="btn-primary" onclick="saveSigFromMgr()">💾 حفظ التوقيع</button></div>
+  </div>
+</div>
+
+<!-- Logout Modal -->
+<div class="modal-backdrop" id="logout-modal">
+  <div class="modal modal-sm">
+    <div class="modal-header"><button class="modal-close" onclick="closeModal('logout-modal')">✕</button><h2 class="modal-title">تسجيل الخروج</h2></div>
+    <div class="modal-body"><div class="delete-warning"><div class="delete-icon">⏻</div><p>هل تريد تسجيل الخروج من النظام؟</p></div></div>
+    <div class="modal-footer"><button class="btn-ghost" onclick="closeModal('logout-modal')">إلغاء</button><button class="btn-primary" onclick="confirmLogout()">تسجيل الخروج</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// =============================================================================
+//  عقاراتي v4 — Complete Application
+// =============================================================================
+
+/* ===== AUTH ===== */
+const AUTH={U:'haythem',P:'Zain@123',E:'haythem.elayyan@gmail.com',K:'iq_sess'};
+const isLoggedIn=()=>sessionStorage.getItem(AUTH.K)==='1';
+function doLogin(){
+  const u=V('login-username'),p=V('login-password'),err=E('login-error');
+  err.textContent='';
+  if(!u||!p){err.textContent='الرجاء إدخال اسم المستخدم وكلمة المرور';return;}
+  if(u===AUTH.U&&p===AUTH.P){sessionStorage.setItem(AUTH.K,'1');showApp();}
+  else{err.textContent='اسم المستخدم أو كلمة المرور غير صحيحة';E('login-password').value='';}
+}
+function doLogout(){openModal('logout-modal');}
+function confirmLogout(){
+  sessionStorage.removeItem(AUTH.K);closeModal('logout-modal');
+  E('app-wrapper').style.display='none';E('login-screen').style.display='flex';
+  E('login-username').value='';E('login-password').value='';E('login-error').textContent='';showLogin();
+}
+function showForgotPassword(){E('login-form-wrap').style.display='none';E('forgot-form-wrap').style.display='block';E('forgot-error').textContent='';E('forgot-success').textContent='';}
+function showLogin(){E('login-form-wrap').style.display='block';E('forgot-form-wrap').style.display='none';}
+function doForgotPassword(){
+  const email=V('forgot-email'),err=E('forgot-error'),suc=E('forgot-success');
+  err.textContent='';suc.textContent='';
+  if(!email){err.textContent='الرجاء إدخال البريد الإلكتروني';return;}
+  if(email.toLowerCase()!==AUTH.E.toLowerCase()){err.textContent='البريد الإلكتروني غير مسجل في النظام';return;}
+  suc.textContent='✓ تم إرسال رابط الاستعادة إلى '+AUTH.E;
+  setTimeout(()=>showLogin(),3000);
+}
+function togglePassword(id,btn){const el=E(id);el.type=el.type==='password'?'text':'password';btn.textContent=el.type==='password'?'👁':'🙈';}
+function showApp(){E('login-screen').style.display='none';E('app-wrapper').style.display='flex';initApp();}
+
+/* ===== DATA STORE ===== */
+const DB={
+  get:(k)=>JSON.parse(localStorage.getItem('iq_'+k)||'[]'),
+  set:(k,v)=>localStorage.setItem('iq_'+k,JSON.stringify(v)),
+  props:()=>DB.get('props'),tenants:()=>DB.get('tenants'),
+  contracts:()=>DB.get('contracts'),expenses:()=>DB.get('expenses'),payments:()=>DB.get('payments')
+};
+
+/* ===== APP STATE ===== */
+const St={page:'dashboard',filters:{prop:'الكل',contract:'الكل'},finTab:'payments',sigPad:null,sigPadMgr:null,extraCondCount:0,incRowCount:0,editingC:null};
+
+/* ===== SEED DATA ===== */
+const SEED={
+  props:[
+    {id:'p1',name:'Final Touch - محل الحلويات',type:'محل تجاري',gov:'عمّان',district:'ساحة',basin:'',parcel:'',building:'',unit:'',address:'',area:0,notes:''},
+    {id:'p2',name:'Abu Obid - محل الملابس الداخلية',type:'محل تجاري',gov:'عمّان',district:'',basin:'',parcel:'',building:'',unit:'',address:'',area:0,notes:''},
+    {id:'p3',name:'Al Manar - محل القرطاسية',type:'محل تجاري',gov:'عمّان',district:'',basin:'',parcel:'',building:'',unit:'',address:'',area:0,notes:''},
+    {id:'p4',name:'مستودع الأمل للأدوية',type:'مستودع',gov:'عمّان',district:'',basin:'',parcel:'',building:'',unit:'يسار الواجهة الأمامية',address:'',area:0,notes:''},
+    {id:'p5',name:'Haythem - محل الملابس الأمامي الأيمن',type:'محل تجاري',gov:'عمّان',district:'',basin:'',parcel:'',building:'',unit:'أمامي أيمن',address:'',area:0,notes:''}
+  ],
+  tenants:[
+    {id:'t1',name:'محمد باسم عايد عاشور',phone:'0785152333',email:'',nid:'9861018849',partner:'حبيب عايد عاشور (9881057403)',notes:'محل حلويات'},
+    {id:'t2',name:'أيمن فضل عبدالغني أبو عبيد',phone:'',email:'',nid:'9711042588',partner:'',notes:'محل ملابس داخلية'},
+    {id:'t3',name:'عبدالجواد محمد فوزي النتشة',phone:'0795741524',email:'abed6767@yahoo.com',nid:'',partner:'',notes:'قرطاسية'},
+    {id:'t4',name:'رائدة محمود مصطفى أحمد',phone:'0798080168',email:'',nid:'9752028126',partner:'',notes:'صيدلية / مستودع أدوية'},
+    {id:'t5',name:'مصطفى عمر محمد المصري',phone:'0799925454',email:'Saifbmw2003@yahoo.com',nid:'9801046031',partner:'',notes:'محل ملابس'}
+  ],
+  contracts:[
+    {id:'c1',propId:'p1',tenantId:'t1',contractNum:'2010/001',city:'عمّان',locCity:'عمّان',locDistrict:'ساحة',locBasin:'',locParcel:'',locBuilding:'',locUnit:'',start:'2010-07-01',end:'2030-06-30',durationText:'عشرون سنة',rent:6996,rentWords:'ستة آلاف وتسعمائة وستة وتسعين دينار',deposit:0,installments:1,payDates:['1 يوليو'],taxPerYear:139.92,increment:'15% كل 3 سنوات',originalRent:4000,purpose:'محل تجاري لبيع الحلويات',accessories:'مفاتيح المحل',extraConditions:['يدفع المستأجر مبلغ الإيجار مع ضريبة الدخل العقارية عن كل سنة','يدفع ربع الإيجار مع الإيجار السنوي المستحق لذلك العام','تجديد العقد تلقائياً إلا بموافقة خطية من المالك'],notes:'',terminated:false,terminatedDate:'',terminatedReason:'',terminatedNotes:'',signedContractFile:'',schedule:[{from:'2010-07-01',to:'2013-06-30',rent:4000,tax:80},{from:'2013-07-01',to:'2016-06-30',rent:4600,tax:92},{from:'2016-07-01',to:'2020-06-30',rent:5290,tax:105.8},{from:'2020-07-01',to:'2023-06-30',rent:6083,tax:121.66},{from:'2023-07-01',to:'2026-06-30',rent:6996,tax:139.92},{from:'2026-07-01',to:'2029-06-30',rent:8045,tax:160.9},{from:'2029-07-01',to:'2030-06-30',rent:9252,tax:185.04}]},
+    {id:'c2',propId:'p2',tenantId:'t2',contractNum:'2010/002',city:'عمّان',locCity:'عمّان',locDistrict:'',locBasin:'',locParcel:'',locBuilding:'',locUnit:'',start:'2010-10-17',end:'2029-10-30',durationText:'تسع عشرة سنة',rent:6996,rentWords:'ستة آلاف وتسعمائة وستة وتسعين دينار',deposit:0,installments:2,payDates:['17 أبريل','17 أكتوبر'],taxPerYear:139.92,increment:'15% كل 3 سنوات',originalRent:4000,purpose:'محل تجاري لبيع الملابس الداخلية',accessories:'مفاتيح المحل',extraConditions:['يدفع المستأجر مبلغ الإيجار مع ضريبة الدخل العقارية','يدفع ربع الإيجار مع الإيجار السنوي','تجديد العقد تلقائياً إلا بموافقة خطية من المالك'],notes:'كل قسط = 3498 دينار',terminated:false,terminatedDate:'',terminatedReason:'',terminatedNotes:'',signedContractFile:'',schedule:[{from:'2009-10-17',to:'2012-10-16',rent:4000,tax:80},{from:'2012-10-17',to:'2015-10-16',rent:4600,tax:92},{from:'2015-10-17',to:'2019-10-16',rent:5290,tax:105.8},{from:'2019-11-01',to:'2022-10-30',rent:6083,tax:121.66},{from:'2022-11-01',to:'2025-10-30',rent:6996,tax:139.92},{from:'2025-11-01',to:'2028-10-30',rent:8045,tax:160.9},{from:'2028-11-01',to:'2029-10-30',rent:9252,tax:185.04}]},
+    {id:'c3',propId:'p3',tenantId:'t3',contractNum:'1998/001',city:'عمّان',locCity:'عمّان',locDistrict:'',locBasin:'',locParcel:'',locBuilding:'',locUnit:'',start:'1998-03-01',end:'2099-12-31',durationText:'مفتوح',rent:2551.5,rentWords:'ألفان وخمسمائة وواحد وخمسون دينار وخمسون فلساً',deposit:0,installments:2,payDates:['1 مارس','1 سبتمبر'],taxPerYear:51.3,increment:'زيادة 35% - قانون 2013',originalRent:1500,purpose:'محل تجاري لبيع القرطاسية',accessories:'مفاتيح المحل',extraConditions:['يدفع المستأجر الضريبة العقارية السنوية','تجديد العقد تلقائياً'],notes:'كل قسط = 1275.75 دينار',terminated:false,terminatedDate:'',terminatedReason:'',terminatedNotes:'',signedContractFile:'',schedule:[{from:'1998-03-01',to:'2010-12-31',rent:1500,tax:37.8},{from:'2011-01-01',to:'2013-12-31',rent:1890,tax:37.8},{from:'2014-01-01',to:'2099-12-31',rent:2551.5,tax:51.3}]},
+    {id:'c4',propId:'p4',tenantId:'t4',contractNum:'2015/001',city:'عمّان',locCity:'عمّان',locDistrict:'',locBasin:'',locParcel:'',locBuilding:'',locUnit:'يسار الواجهة الأمامية',start:'2015-10-01',end:'2099-12-31',durationText:'مفتوح قابل للتجديد',rent:4800,rentWords:'أربعة آلاف وثمانمائة دينار',deposit:0,installments:2,payDates:['1 أكتوبر','1 أبريل'],taxPerYear:96,increment:'تجديد باتفاق الطرفين',originalRent:4800,purpose:'مستودع أدوية',accessories:'مفاتيح المستودع',extraConditions:['يدفع المستأجر الضريبة العقارية السنوية'],notes:'كل قسط = 2400 دينار',terminated:false,terminatedDate:'',terminatedReason:'',terminatedNotes:'',signedContractFile:'',schedule:[{from:'2015-10-01',to:'2099-12-31',rent:4800,tax:96}]},
+    {id:'c5',propId:'p5',tenantId:'t5',contractNum:'2013/001',city:'عمّان',locCity:'عمّان',locDistrict:'',locBasin:'',locParcel:'',locBuilding:'',locUnit:'أمامي أيمن',start:'2013-05-15',end:'2099-12-31',durationText:'مفتوح قابل للتجديد',rent:3600,rentWords:'ثلاثة آلاف وستمائة دينار',deposit:0,installments:4,payDates:['15 مايو','15 أغسطس','15 نوفمبر','15 فبراير'],taxPerYear:0,increment:'تجديد باتفاق الطرفين',originalRent:3600,purpose:'محل تجاري لبيع الملابس',accessories:'مفاتيح المحل',extraConditions:['يدفع المستأجر 900 دينار كل 3 أشهر'],notes:'كل قسط = 900 دينار',terminated:false,terminatedDate:'',terminatedReason:'',terminatedNotes:'',signedContractFile:'',schedule:[{from:'2013-05-15',to:'2099-12-31',rent:3600,tax:0}]}
+  ],
+  expenses:[
+    {id:'e1',type:'ضريبة دخل عقاري',propId:'p1',amount:139.92,date:'2025-01-01',notes:'ضريبة سنوية — Final Touch'},
+    {id:'e2',type:'ضريبة دخل عقاري',propId:'p2',amount:139.92,date:'2025-01-01',notes:'ضريبة سنوية — Abu Obid'},
+    {id:'e3',type:'ضريبة دخل عقاري',propId:'p3',amount:51.3,date:'2025-01-01',notes:'ضريبة سنوية — Al Manar'},
+    {id:'e4',type:'ضريبة دخل عقاري',propId:'p4',amount:96,date:'2025-01-01',notes:'ضريبة سنوية — مستودع الأمل'}
+  ],
+  payments:[]
+};
+
+function checkAndSeed(){
+  const c=DB.contracts();
+  if(c.length===0||!c[0].locCity){
+    DB.set('props',SEED.props);DB.set('tenants',SEED.tenants);
+    DB.set('contracts',SEED.contracts);DB.set('expenses',SEED.expenses);DB.set('payments',SEED.payments);
+  }
+  syncPropStatus();
+}
+
+/* ===== AUTO STATUS ===== */
+function syncPropStatus(){
+  const props=DB.props(),cs=DB.contracts();let ch=false;
+  props.forEach(p=>{
+    if(p.status==='صيانة')return;
+    const active=cs.some(c=>c.propId===p.id&&!c.terminated&&daysLeft(c.end)>=0);
+    const ns=active?'مؤجر':'شاغر';
+    if(p.status!==ns){p.status=ns;ch=true;}
+  });
+  if(ch)DB.set('props',props);
+}
+
+/* ===== UTILS ===== */
+const E=id=>document.getElementById(id);
+const V=id=>E(id)?E(id).value.trim():'';
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function fmt(n){const num=Number(n);if(isNaN(num))return'0 د.أ';return num.toLocaleString('ar-JO',{maximumFractionDigits:2})+' د.أ';}
+function fmtDate(d){
+  if(!d||d==='2099-12-31')return'—';
+  try{
+    const dt=new Date(d+'T00:00:00');
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return dt.getDate()+'-'+months[dt.getMonth()]+'-'+dt.getFullYear();
+  }catch(e){return d;}
+}
+function fmtDateAr(d){
+  if(!d)return'—';
+  try{
+    const dt=new Date(d+'T00:00:00');
+    const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return dt.getDate()+'-'+months[dt.getMonth()]+'-'+dt.getFullYear();
+  }catch(e){return d;}
+}
+function daysLeft(end){if(!end||end==='2099-12-31')return 9999;return Math.round((new Date(end)-new Date())/86400000);}
+function progress(s,e){if(!e||e==='2099-12-31')return 0.05;const t=new Date(e)-new Date(s),el=new Date()-new Date(s);return Math.min(Math.max(el/t,0),1);}
+function cStatus(c){if(c.terminated)return'مُنهى';const d=daysLeft(c.end);if(d<0)return'منتهي';if(d===9999)return'مفتوح';if(d<=30)return'ينتهي قريباً';return'نشط';}
+function propSt(pid){const p=DB.props().find(x=>x.id===pid);if(p?.status==='صيانة')return'صيانة';return DB.contracts().some(c=>c.propId===pid&&!c.terminated&&daysLeft(c.end)>=0)?'مؤجر':'شاغر';}
+function initials(n){const p=(n||'').trim().split(/\s+/);return(p[0]?.[0]||'')+(p[1]?.[0]||'');}
+const COLORS=['#1a9e78','#2e7fd4','#7c5cbf','#c47c0d','#d94f4f','#2d9a5a','#e07020'];
+function aColor(n){return COLORS[Math.abs([...n].reduce((a,c)=>a+c.charCodeAt(0),0))%COLORS.length];}
+function propById(id){return DB.props().find(p=>p.id===id)||{};}
+function tenantById(id){return DB.tenants().find(t=>t.id===id)||{};}
+function activeC4Prop(pid){return DB.contracts().find(c=>c.propId===pid&&!c.terminated&&daysLeft(c.end)>=0);}
+function instLabel(n){if(!n||n===1)return'مرة واحدة سنوياً';if(n===2)return'مرتان سنوياً (كل ٦ أشهر)';if(n===4)return'أربع مرات سنوياً (كل ٣ أشهر)';if(n===12)return'شهرياً';return n+' أقساط';}
+function instAmt(c){if(!c.installments||c.installments<=1)return c.rent;return c.rent/c.installments;}
+function getSig(){return localStorage.getItem('iq_sig')||null;}
+function saveSig(d){localStorage.setItem('iq_sig',d);}
+function clearSigStorage(){localStorage.removeItem('iq_sig');}
+
+/* ===== NAVIGATION ===== */
+function navigate(page){
+  St.page=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  E('page-'+page)?.classList.add('active');
+  document.querySelector(`[data-page="${page}"]`)?.classList.add('active');
+  renderPage(page);
+  E('sidebar').classList.remove('open');
+  E('sidebar-overlay').classList.remove('show');
+}
+function renderPage(p){({dashboard:renderDashboard,properties:renderProperties,tenants:renderTenants,contracts:renderContracts,finance:renderFinance,notifications:renderNotifications,settings:renderSettings}[p]||(() => {}))();updateBadges();}
+function toggleSidebar(){E('sidebar').classList.toggle('open');E('sidebar-overlay').classList.toggle('show');}
+
+/* ===== DASHBOARD ===== */
+function renderDashboard(){
+  syncPropStatus();
+  const props=DB.props(),cs=DB.contracts(),expenses=DB.expenses(),payments=DB.payments();
+  const active=cs.filter(c=>!c.terminated&&daysLeft(c.end)>=0);
+  const expiring=active.filter(c=>{const d=daysLeft(c.end);return d>=0&&d<=30;});
+  const totalRev=active.reduce((a,c)=>a+Number(c.rent),0);
+  const totalPaid=payments.reduce((a,p)=>a+Number(p.amount),0);
+  const totalExp=expenses.reduce((a,e)=>a+Number(e.amount),0);
+  const occupied=props.filter(p=>propSt(p.id)==='مؤجر').length;
+  E('current-date').textContent=new Date().toLocaleDateString('ar-JO',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  E('dashboard-stats').innerHTML=`
+    <div class="stat-card"><span class="stat-icon">🏢</span><div class="stat-label">العقارات</div><div class="stat-value">${props.length}</div><div class="stat-sub">${occupied} مؤجر · ${props.length-occupied} شاغر</div></div>
+    <div class="stat-card amber"><span class="stat-icon">💰</span><div class="stat-label">الإيرادات السنوية</div><div class="stat-value">${totalRev.toLocaleString('ar-JO',{maximumFractionDigits:0})}</div><div class="stat-sub">دينار أردني</div></div>
+    <div class="stat-card green"><span class="stat-icon">✅</span><div class="stat-label">إجمالي المُحصَّل</div><div class="stat-value">${totalPaid.toLocaleString('ar-JO',{maximumFractionDigits:0})}</div><div class="stat-sub">دينار أردني</div></div>
+    <div class="stat-card blue"><span class="stat-icon">📋</span><div class="stat-label">العقود النشطة</div><div class="stat-value">${active.length}</div><div class="stat-sub">${expiring.length>0?expiring.length+' تنتهي قريباً ⚠':'جميعها سليمة ✓'}</div></div>`;
+  E('dashboard-alerts').innerHTML=expiring.map(c=>{const t=tenantById(c.tenantId),p=propById(c.propId);return`<div class="stat-card amber" style="margin-bottom:12px;display:flex;align-items:center;gap:14px;padding:16px 20px;flex-wrap:wrap"><span style="font-size:24px">⚠️</span><div><div style="font-weight:700;color:#8a5100;font-size:14px">عقد ينتهي بعد ${daysLeft(c.end)} يوم</div><div style="font-size:12px;color:#a06000;margin-top:3px">${t.name?.split('/')[0].trim()||'—'} · ${p.name||'—'}</div></div><button class="btn-primary btn-sm" style="margin-right:auto" onclick="navigate('notifications')">إرسال تذكير</button></div>`;}).join('');
+  const maxR=Math.max(...active.map(c=>Number(c.rent)),1);
+  E('revenue-chart').innerHTML=active.map((c,i)=>`<div class="chart-bar ${i===active.length-1?'highlight':''}" style="height:${(Number(c.rent)/maxR)*100}%" title="${propById(c.propId).name}: ${fmt(c.rent)}"></div>`).join('');
+  E('chart-labels').innerHTML=active.map(c=>`<div class="chart-label">${(propById(c.propId).name||'').split('-')[0].trim().slice(0,8)}</div>`).join('');
+  const upcoming=getUpcoming(active,6);
+  E('transactions-list').innerHTML=upcoming.map(u=>`<div class="tx-row"><div><div class="tx-label">${u.label}</div><div class="tx-sub">بعد ${u.daysUntil} يوم · ${fmtDate(u.due.toISOString().split('T')[0])}</div></div><div class="tx-amount income">${fmt(u.amount)}</div></div>`).join('')||'<div style="padding:20px;text-align:center;color:var(--text-3)">لا توجد أقساط قادمة</div>';
+  E('props-overview').innerHTML=props.map(p=>{const ac=activeC4Prop(p.id),t=ac?tenantById(ac.tenantId):null,st=propSt(p.id);return`<div class="prop-mini" onclick="navigate('properties')"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge ${st==='مؤجر'?'badge-green':st==='شاغر'?'badge-amber':'badge-red'}">${st}</span></div><div class="prop-mini-name">${p.name}</div><div class="prop-mini-meta">${p.type} · ${fmt(ac?.rent||0)}/سنة</div>${t?`<div class="prop-mini-meta" style="color:var(--teal)">👤 ${t.name.split('/')[0].trim()}</div>`:''}</div>`;}).join('');
+}
+
+function getUpcoming(cs,limit=10){
+  const res=[],now=new Date();
+  const mm={يناير:0,فبراير:1,مارس:2,أبريل:3,مايو:4,يونيو:5,يوليو:6,أغسطس:7,سبتمبر:8,أكتوبر:9,نوفمبر:10,ديسمبر:11};
+  for(const c of cs){
+    if(!c.payDates?.length)continue;
+    const t=tenantById(c.tenantId),p=propById(c.propId),amt=instAmt(c);
+    for(const pd of c.payDates){
+      const parts=pd.match(/(\d+)?\s*(\S+)/);if(!parts)continue;
+      const day=parseInt(parts[1])||1,month=mm[parts[2]];if(month===undefined)continue;
+      let due=new Date(now.getFullYear(),month,day);if(due<now)due=new Date(now.getFullYear()+1,month,day);
+      res.push({due,label:`قسط — ${t.name?.split('/')[0].trim()||''}`,amount:amt,daysUntil:Math.round((due-now)/86400000)});
+    }
+  }
+  return res.sort((a,b)=>a.due-b.due).slice(0,limit);
+}
+
+/* ===== PROPERTIES ===== */
+function renderProperties(){
+  syncPropStatus();
+  const props=DB.props(),search=V('prop-search').toLowerCase(),filter=St.filters.prop;
+  const filtered=props.filter(p=>{const st=propSt(p.id);return(filter==='الكل'||st===filter)&&(!search||p.name.includes(search)||p.address.includes(search));});
+  if(!filtered.length){E('properties-grid').innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">🏢</div><div class="empty-state-msg">لا توجد عقارات</div></div>`;return;}
+  E('properties-grid').innerHTML=filtered.map(p=>{
+    const ac=activeC4Prop(p.id),st=propSt(p.id),prog=ac?progress(ac.start,ac.end):0,days=ac?daysLeft(ac.end):0,warn=days<=30&&days>=0,tenant=ac?tenantById(ac.tenantId):null,ia=ac?instAmt(ac):0;
+    return`<div class="prop-card">
+      <div class="prop-card-header">
+        <div class="prop-card-top"><div><div class="prop-card-name">${p.name}</div><div class="prop-card-loc">📍 ${p.gov}${p.district?' · '+p.district:''}</div></div><span class="badge ${st==='مؤجر'?'badge-green':st==='شاغر'?'badge-amber':'badge-red'}">${st}</span></div>
+        <div class="prop-card-meta" style="margin-top:8px"><span class="prop-meta-item">🏠 ${p.type}</span>${ac?`<span class="prop-meta-item">💰 ${fmt(ac.rent)}/سنة</span><span class="prop-meta-item" style="color:var(--teal)">📅 ${instLabel(ac.installments)}</span>`:''}</div>
+        ${ac&&ac.installments>1?`<div style="margin-top:8px;padding:8px;background:var(--teal-l);border-radius:8px;font-size:12px;color:var(--teal-d)">كل قسط = <strong>${fmt(ia)}</strong> · ${(ac.payDates||[]).join(' — ')}</div>`:''}
+      </div>
+      ${ac?`<div class="prop-contract-bar"><div class="prop-contract-info"><span style="color:${warn?'var(--amber)':'var(--text-2)'}">${days===9999?'∞ مفتوح':warn?'⚠ ينتهي بعد '+days+' يوم':'✓ '+(tenant?.name?.split('/')[0].trim()||'')}</span><span>${days===9999?'':Math.round(prog*100)+'٪'}</span></div>${days!==9999?`<div class="progress-wrap"><div class="progress-fill ${warn?'warning':''}" style="width:${prog*100}%"></div></div>`:''}</div>`:''}
+      <div class="prop-card-actions">
+        <button class="btn-primary btn-sm" onclick="editProperty('${p.id}')">✏ تعديل</button>
+        <button class="btn-outline btn-sm" onclick="viewInstSched('${ac?.id||''}')">📅 الأقساط</button>
+        <button class="btn-icon danger" onclick="confirmDelete('prop','${p.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===== TENANTS ===== */
+function renderTenants(){
+  const tenants=DB.tenants(),search=V('tenant-search').toLowerCase();
+  const filtered=tenants.filter(t=>!search||t.name.includes(search)||(t.phone||'').includes(search));
+  if(!filtered.length){E('tenants-grid').innerHTML=`<div class="empty-state" style="grid-column:1/-1"><div class="empty-state-icon">👥</div><div class="empty-state-msg">لا يوجد مستأجرون</div></div>`;return;}
+  E('tenants-grid').innerHTML=filtered.map(t=>{
+    const ac=DB.contracts().find(c=>c.tenantId===t.id&&!c.terminated&&daysLeft(c.end)>=0);
+    const prop=ac?propById(ac.propId):null,days=ac?daysLeft(ac.end):null,color=aColor(t.name),ia=ac?instAmt(ac):0;
+    const waMsg=ac?reminderMsg(ac):'',waUrl=t.phone?`https://wa.me/962${t.phone.replace(/^0/,'')}${waMsg?'?text='+encodeURIComponent(waMsg):''}`:  '#';
+    return`<div class="tenant-card">
+      <div class="tenant-avatar" style="background:${color}">${initials(t.name)}</div>
+      <div class="tenant-info">
+        <div class="tenant-name">${t.name}</div>
+        ${t.partner?`<div class="tenant-detail" style="color:var(--text-3)">شريك: ${t.partner}</div>`:''}
+        ${t.phone?`<div class="tenant-detail">📞 ${t.phone}</div>`:''}
+        ${t.email?`<div class="tenant-detail">✉ ${t.email}</div>`:''}
+        ${t.nid?`<div class="tenant-detail">🪪 ${t.nid}</div>`:''}
+        ${t.notes?`<div class="tenant-detail">🏪 ${t.notes}</div>`:''}
+        <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+          ${ac?`<span class="badge ${days<=30&&days>=0?'badge-amber':days===9999?'badge-purple':'badge-green'}">${days===9999?'مفتوح':days<=30&&days>=0?'ينتهي بعد '+days+' يوم':'نشط'}</span><span style="font-size:11px;color:var(--text-3)">${prop?.name||''}</span>`:'<span class="badge badge-gray">بدون عقد</span>'}
+        </div>
+        ${ac?`<div style="margin-top:10px;padding:10px;background:var(--teal-l);border-radius:8px;border:1px solid var(--teal-m)">
+          <div style="font-size:12px;font-weight:700;color:var(--teal)">${instLabel(ac.installments)}</div>
+          ${ac.installments>1?`<div style="font-size:11px;color:var(--teal-d);margin-top:2px">كل قسط = <strong>${fmt(ia)}</strong></div>`:''} 
+          <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">${(ac.payDates||[]).map(d=>`<span class="badge badge-blue" style="font-size:10px">📅 ${d}</span>`).join('')}</div>
+        </div>`:''}
+        <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap">
+          ${t.phone?`<a href="${waUrl}" target="_blank" class="btn-wa">💬 واتساب</a>`:''}
+          ${t.email?`<a href="mailto:${t.email}" class="btn-email">📧 إيميل</a>`:''}
+        </div>
+      </div>
+      <div class="tenant-actions">
+        <button class="btn-icon" onclick="editTenant('${t.id}')">✏</button>
+        <button class="btn-icon danger" onclick="confirmDelete('tenant','${t.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===== CONTRACTS ===== */
+function renderContracts(){
+  const cs=DB.contracts(),filter=St.filters.contract;
+  const filtered=cs.filter(c=>filter==='الكل'||cStatus(c)===filter).sort((a,b)=>daysLeft(a.end)-daysLeft(b.end));
+  if(!filtered.length){E('contracts-list').innerHTML=`<div class="empty-state"><div class="empty-state-icon">📋</div><div class="empty-state-msg">لا توجد عقود</div></div>`;return;}
+  E('contracts-list').innerHTML=filtered.map(c=>{
+    const t=tenantById(c.tenantId),p=propById(c.propId),status=cStatus(c),days=daysLeft(c.end),prog=progress(c.start,c.end),ia=instAmt(c);
+    const bClass=status==='نشط'?'badge-green':status==='ينتهي قريباً'?'badge-amber':status==='مفتوح'?'badge-purple':status==='مُنهى'?'badge-red':'badge-gray';
+    return`<div class="contract-card ${status==='ينتهي قريباً'?'expiring':status==='مُنهى'?'terminated':''}">
+      ${c.terminated?`<div class="terminated-banner"><span style="font-size:18px">🚫</span><div class="terminated-banner-text">مُنهى بتاريخ ${fmtDate(c.terminatedDate)} — ${c.terminatedNotes||{mutual:'باتفاق الطرفين',tenant:'بطلب المستأجر',owner:'بطلب المالك',violation:'مخالفة العقد',expire:'انتهاء المدة',other:'سبب آخر'}[c.terminatedReason]||''}</div></div>`:''}
+      <div class="contract-header">
+        <div class="contract-parties">
+          <div class="contract-name">${t.name?.split('/')[0].trim()||'—'}</div>
+          <div class="contract-prop">🏢 ${p.name||'—'} ${c.contractNum?`· رقم العقد: ${c.contractNum}`:''}</div>
+          ${t.notes?`<div style="font-size:11px;color:var(--text-3)">🏪 ${t.notes}</div>`:''}
+        </div>
+        <span class="badge ${bClass}">${status}</span>
+      </div>
+      <!-- Installment box -->
+      <div style="margin:0 20px 14px;padding:14px;background:${c.installments>1?'var(--teal-l)':'var(--bg)'};border-radius:10px;border:1px solid ${c.installments>1?'var(--teal-m)':'var(--border)'}">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+          <div>
+            <div style="font-size:11px;color:var(--text-3);margin-bottom:3px">نظام الدفع</div>
+            <div style="font-size:15px;font-weight:700;color:var(--teal)">${instLabel(c.installments)}</div>
+            ${c.installments>1?`<div style="font-size:12px;color:var(--text-2);margin-top:3px">كل قسط = <strong style="color:var(--teal)">${fmt(ia)}</strong></div>`:`<div style="font-size:12px;color:var(--text-2);margin-top:3px">مبلغ سنوي = <strong>${fmt(c.rent)}</strong></div>`}
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${(c.payDates||[]).map(d=>`<span class="badge badge-blue">📅 ${d}</span>`).join('')}</div>
+        </div>
+        ${c.taxPerYear>0?`<div style="font-size:11px;color:var(--amber);margin-top:10px;padding-top:8px;border-top:1px solid rgba(0,0,0,.07)">🏛 الضريبة السنوية: ${fmt(c.taxPerYear)}</div>`:''}
+        ${c.increment?`<div style="font-size:11px;color:var(--text-3);margin-top:4px">📈 ${c.increment}</div>`:''}
+        ${c.signedContractFile?`<div style="font-size:11px;color:var(--teal);margin-top:4px">📎 تم رفع نسخة موقّعة: ${c.signedContractFile}</div>`:''}
+      </div>
+      <div class="contract-meta">
+        <div class="contract-meta-item"><div class="contract-meta-label">الإيجار السنوي</div><div class="contract-meta-value highlight">${fmt(c.rent)}</div></div>
+        <div class="contract-meta-item"><div class="contract-meta-label">الإيجار الأصلي</div><div class="contract-meta-value">${fmt(c.originalRent||c.rent)}</div></div>
+        <div class="contract-meta-item"><div class="contract-meta-label">تاريخ البداية</div><div class="contract-meta-value">${fmtDate(c.start)}</div></div>
+        <div class="contract-meta-item"><div class="contract-meta-label">تاريخ الانتهاء</div><div class="contract-meta-value">${days===9999?'مفتوح':fmtDate(c.end)}</div></div>
+      </div>
+      ${days>=0&&days!==9999?`<div class="contract-progress"><div class="contract-progress-top"><span>${Math.round(prog*100)}٪ مكتمل</span><span style="color:${days<=30?'var(--amber)':'var(--text-3)'}">${days<=30?'⚠ ':''} ${days} يوم متبقي</span></div><div class="progress-wrap"><div class="progress-fill ${days<=30?'warning':''}" style="width:${prog*100}%"></div></div></div>`:''}
+      ${c.schedule&&c.schedule.length>1?`<div style="padding:14px 20px;border-top:1px solid var(--border);background:var(--bg)"><div style="font-size:12px;font-weight:700;color:var(--text-2);margin-bottom:8px">📈 جدول زيادات الإيجار</div><div style="display:flex;gap:6px;flex-wrap:wrap">${c.schedule.map(s=>{const cur=new Date()>=new Date(s.from)&&new Date()<=new Date(s.to);return`<div style="padding:7px 12px;background:${cur?'var(--teal)':'var(--card)'};color:${cur?'#fff':'var(--text-2)'};border-radius:8px;border:1px solid ${cur?'var(--teal)':'var(--border)'};font-size:11px"><div style="font-weight:700">${fmt(s.rent)}</div><div style="opacity:.8">${s.from.slice(0,7)} — ${s.to.slice(0,7)}</div>${cur?'<div style="font-size:9px">● الحالي</div>':''}</div>`;}).join('')}</div></div>`:''}
+      <div class="contract-actions">
+        <button class="btn-primary btn-sm" onclick="editContract('${c.id}')">✏ تعديل</button>
+        <button class="btn-outline btn-sm" onclick="printContractById('${c.id}')">🖨 طباعة</button>
+        <button class="btn-outline btn-sm" onclick="viewInstSched('${c.id}')">📅 الأقساط</button>
+        <button class="btn-wa" onclick="sendWA('${c.id}')">💬 واتساب</button>
+        <button class="btn-email" onclick="sendMail('${c.id}')">📧 إيميل</button>
+        ${!c.terminated?`<button class="btn-outline danger" onclick="openTerminate('${c.id}')">🚫 إنهاء العقد</button>`:`<button class="btn-ghost" onclick="reactivateContract('${c.id}')">↩ إعادة تفعيل</button>`}
+        <button class="btn-icon danger" onclick="confirmDelete('contract','${c.id}')">🗑</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ===== TERMINATE ===== */
+function openTerminate(id){
+  const c=DB.contracts().find(x=>x.id===id);if(!c)return;
+  E('terminate-contract-id').value=id;
+  E('terminate-msg').textContent=`إنهاء عقد ${tenantById(c.tenantId).name?.split('/')[0].trim()||''} — ${propById(c.propId).name||''}\n\nبعد الإنهاء يصبح العقار شاغراً تلقائياً.`;
+  E('terminate-date').value=new Date().toISOString().split('T')[0];
+  E('terminate-notes').value='';
+  openModal('terminate-modal');
+}
+function confirmTerminate(){
+  const id=V('terminate-contract-id'),date=V('terminate-date');
+  if(!date){showToast('الرجاء تحديد تاريخ الإنهاء','error');return;}
+  const cs=DB.contracts(),idx=cs.findIndex(c=>c.id===id);
+  if(idx<0)return;
+  cs[idx].terminated=true;cs[idx].terminatedDate=date;
+  cs[idx].terminatedReason=E('terminate-reason').value;
+  cs[idx].terminatedNotes=V('terminate-notes');
+  DB.set('contracts',cs);syncPropStatus();
+  closeModal('terminate-modal');renderContracts();updateBadges();
+  showToast('تم إنهاء العقد بنجاح','success');
+}
+function reactivateContract(id){
+  const cs=DB.contracts(),idx=cs.findIndex(c=>c.id===id);
+  if(idx<0)return;
+  cs[idx].terminated=false;cs[idx].terminatedDate='';cs[idx].terminatedReason='';cs[idx].terminatedNotes='';
+  DB.set('contracts',cs);syncPropStatus();renderContracts();updateBadges();
+  showToast('تم إعادة تفعيل العقد','success');
+}
+
+/* ===== INSTALLMENT SCHEDULE ===== */
+function viewInstSched(id){
+  if(!id){showToast('لا يوجد عقد نشط','error');return;}
+  const c=DB.contracts().find(x=>x.id===id);if(!c){showToast('العقد غير موجود','error');return;}
+  const t=tenantById(c.tenantId),p=propById(c.propId),ia=instAmt(c);
+  const upcoming=getUpcoming([c].filter(x=>!x.terminated),12);
+  E('schedule-modal-content').innerHTML=`
+    <div style="margin-bottom:16px"><div style="font-size:16px;font-weight:700">${t.name?.split('/')[0].trim()||'—'}</div><div style="font-size:13px;color:var(--text-2)">🏢 ${p.name||'—'}</div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      <div style="padding:14px;background:var(--teal-l);border-radius:10px;border:1px solid var(--teal-m)"><div style="font-size:11px;color:var(--teal-d);margin-bottom:4px">نظام الدفع</div><div style="font-size:15px;font-weight:700;color:var(--teal)">${instLabel(c.installments)}</div></div>
+      <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)"><div style="font-size:11px;color:var(--text-3);margin-bottom:4px">مبلغ كل قسط</div><div style="font-size:20px;font-weight:700">${fmt(ia)}</div></div>
+    </div>
+    <div style="margin-bottom:16px"><div style="font-size:13px;font-weight:700;color:var(--text-2);margin-bottom:8px">مواعيد الاستحقاق</div><div style="display:flex;gap:8px;flex-wrap:wrap">${(c.payDates||[]).map(d=>`<span class="badge badge-blue" style="font-size:13px;padding:8px 16px">📅 ${d}</span>`).join('')}</div></div>
+    ${c.taxPerYear>0?`<div style="padding:12px;background:var(--amber-l);border-radius:10px;margin-bottom:16px"><div style="font-size:12px;color:var(--amber);font-weight:700">🏛 الضريبة السنوية: ${fmt(c.taxPerYear)}</div></div>`:''}
+    <div style="font-size:13px;font-weight:700;color:var(--text-2);margin-bottom:8px">الأقساط القادمة</div>
+    <div style="border:1px solid var(--border);border-radius:10px;overflow:hidden">
+      ${upcoming.map(u=>`<div class="tx-row"><div><div class="tx-label">${u.due.toLocaleDateString('ar-JO',{year:'numeric',month:'long',day:'numeric'})}</div><div class="tx-sub">بعد ${u.daysUntil} يوم</div></div><div class="tx-amount income">${fmt(u.amount)}</div></div>`).join('')||'<div style="padding:16px;text-align:center;color:var(--text-3)">لا توجد أقساط قادمة</div>'}
+    </div>`;
+  openModal('schedule-modal');
+}
+
+/* ===== FINANCE ===== */
+function setFinanceTab(tab,btn){
+  St.finTab=tab;
+  document.querySelectorAll('.finance-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  E('finance-payments-tab').style.display=tab==='payments'?'block':'none';
+  E('finance-expenses-tab').style.display=tab==='expenses'?'block':'none';
+  E('finance-summary-tab').style.display=tab==='summary'?'block':'none';
+  if(tab==='payments')renderPayments();
+  else if(tab==='expenses')renderExpenses();
+  else renderSummary();
+}
+function renderFinance(){
+  const cs=DB.contracts().filter(c=>!c.terminated&&daysLeft(c.end)>=0);
+  const expenses=DB.expenses(),payments=DB.payments();
+  const totalRev=cs.reduce((a,c)=>a+Number(c.rent),0);
+  const totalPaid=payments.reduce((a,p)=>a+Number(p.amount),0);
+  const totalExp=expenses.reduce((a,e)=>a+Number(e.amount),0);
+  const totalTax=expenses.filter(e=>e.type.includes('ضريبة')).reduce((a,e)=>a+Number(e.amount),0);
+  E('finance-stats').innerHTML=`
+    <div class="stat-card"><span class="stat-icon">📥</span><div class="stat-label">الإيرادات السنوية</div><div class="stat-value" style="color:var(--teal)">${totalRev.toLocaleString('ar-JO',{maximumFractionDigits:0})}</div><div class="stat-sub">دينار أردني</div></div>
+    <div class="stat-card green"><span class="stat-icon">✅</span><div class="stat-label">إجمالي المُحصَّل</div><div class="stat-value" style="color:var(--green)">${totalPaid.toLocaleString('ar-JO',{maximumFractionDigits:0})}</div><div class="stat-sub">دينار أردني</div></div>
+    <div class="stat-card red"><span class="stat-icon">🏛</span><div class="stat-label">الضرائب السنوية</div><div class="stat-value" style="color:var(--red)">${totalTax.toLocaleString('ar-JO',{maximumFractionDigits:2})}</div><div class="stat-sub">دينار أردني</div></div>
+    <div class="stat-card"><span class="stat-icon">📊</span><div class="stat-label">صافي الإيراد</div><div class="stat-value" style="color:var(--teal)">${(totalRev-totalExp).toLocaleString('ar-JO',{maximumFractionDigits:0})}</div><div class="stat-sub">دينار أردني</div></div>`;
+  if(St.finTab==='payments')renderPayments();
+  else if(St.finTab==='expenses')renderExpenses();
+  else renderSummary();
+}
+function renderPayments(){
+  const payments=DB.payments().slice().reverse();
+  const total=payments.reduce((a,p)=>a+Number(p.amount),0);
+  if(E('payments-total-badge'))E('payments-total-badge').textContent=`إجمالي: ${fmt(total)}`;
+  E('payments-list').innerHTML=payments.length===0?'<div style="padding:30px;text-align:center;color:var(--text-3)">لا توجد دفعات مسجلة</div>':
+    payments.map(p=>{
+      const c=DB.contracts().find(x=>x.id===p.contractId);
+      const t=c?tenantById(c.tenantId):null;
+      return`<div class="payment-row">
+        <div class="payment-icon">💰</div>
+        <div class="payment-info">
+          <div class="payment-desc">${p.type} — ${t?.name?.split('/')[0].trim()||'غير محدد'}</div>
+          <div class="payment-sub">${fmtDate(p.date)} · ${p.method||''}${p.ref?' · إيصال: '+p.ref:''}</div>
+          ${p.notes?`<div class="payment-sub">${p.notes}</div>`:''} ${p.proofFile?`<div class="payment-sub">📎 إيصال: ${p.proofFile}</div>`:''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <div class="payment-amount">${fmt(p.amount)}</div>
+          <button class="btn-icon danger" onclick="confirmDelete('payment','${p.id}')">🗑</button>
+        </div>
+      </div>`;
+    }).join('');
+}
+function renderExpenses(){
+  const expenses=DB.expenses();
+  const expIcons={'ضريبة دخل عقاري':'🏛','ضريبة خدمات بلدية':'🏛','صيانة دورية':'🔧','إصلاح طارئ':'🔧','استبدال معدات':'♻','تأمين عقاري':'🛡','رسوم ترخيص':'📜','أخرى':'💸'};
+  E('expenses-list').innerHTML=expenses.length===0?'<div style="padding:30px;text-align:center;color:var(--text-3)">لا توجد مصاريف</div>':
+    expenses.map(e=>`<div class="expense-row"><div class="expense-icon">${expIcons[e.type]||'💸'}</div><div class="expense-info"><div class="expense-type">${e.type}</div><div class="expense-sub">${fmtDate(e.date)}${e.propId?' · '+(propById(e.propId).name||''):' · عام'}</div>${e.notes?`<div class="expense-sub">${e.notes}</div>`:''}</div><div style="display:flex;align-items:center;gap:8px"><div class="expense-amount">-${fmt(e.amount)}</div><button class="btn-icon danger" onclick="confirmDelete('expense','${e.id}')">🗑</button></div></div>`).join('');
+}
+function renderSummary(){
+  const cs=DB.contracts().filter(c=>!c.terminated&&daysLeft(c.end)>=0);
+  const maxR=Math.max(...cs.map(c=>Number(c.rent)),1);
+  E('revenue-breakdown').innerHTML=cs.length===0?'<div style="padding:20px;text-align:center;color:var(--text-3)">لا توجد إيرادات</div>':
+    cs.map(c=>{const t=tenantById(c.tenantId),p=propById(c.propId),pct=(Number(c.rent)/maxR)*100;return`<div class="revenue-row"><div style="min-width:150px;font-size:13px;font-weight:600">${(p.name||'').split('-')[0].trim()}</div><div class="revenue-bar-wrap"><div class="revenue-bar-fill" style="width:${pct}%"></div></div><div style="min-width:90px;font-size:12px;color:var(--text-2)">${t.name?.split('/')[0].trim()||'—'}</div><div style="min-width:100px;font-size:13px;font-weight:700;color:var(--teal)">${fmt(c.rent)}</div><div style="font-size:11px;color:var(--text-3)">${instLabel(c.installments)}</div></div>`;}).join('');
+}
+
+/* ===== NOTIFICATIONS ===== */
+function renderNotifications(){
+  const cs=DB.contracts().filter(c=>!c.terminated&&daysLeft(c.end)>=0);
+  const expiring=cs.filter(c=>{const d=daysLeft(c.end);return d>=0&&d<=30;});
+  let html='';
+  if(expiring.length){html+=`<div class="notif-section-title">⚠ تنبيهات عاجلة</div>`+expiring.map(c=>notifCard(c,true)).join('');}
+  if(cs.length){html+=`<div class="notif-section-title">إرسال تذكيرات بمواعيد الأقساط</div>`+cs.map(c=>notifCard(c,false)).join('');}
+  E('notifications-content').innerHTML=html||`<div class="empty-state"><div class="empty-state-icon">🔔</div><div class="empty-state-msg">لا توجد عقود</div></div>`;
+}
+function notifCard(c,urgent){
+  const t=tenantById(c.tenantId),p=propById(c.propId),days=daysLeft(c.end),ia=instAmt(c),msg=reminderMsg(c);
+  const waUrl=t.phone?`https://wa.me/962${t.phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`:'#';
+  const mailUrl=t.email?`mailto:${t.email}?subject=${encodeURIComponent('تذكير بموعد دفع الإيجار')}&body=${encodeURIComponent(msg)}`:'#';
+  const smsUrl=t.phone?`sms:${t.phone}?body=${encodeURIComponent(msg)}`:'#';
+  return`<div class="notif-card ${urgent?'urgent':''}">
+    <div class="notif-top"><div><div class="notif-name">${t.name?.split('/')[0].trim()||'—'}</div><div class="notif-prop">🏢 ${p.name||'—'}</div></div><span class="badge ${urgent?'badge-amber':days===9999?'badge-purple':'badge-green'}">${urgent?'ينتهي قريباً':days===9999?'مفتوح':'نشط'}</span></div>
+    ${urgent?`<div class="notif-expiry">⚠ ينتهي بعد ${days} يوم — ${fmtDate(c.end)}</div>`:''}
+    <div style="padding:10px;background:var(--teal-l);border-radius:8px;margin-bottom:12px;border:1px solid var(--teal-m)">
+      <div style="font-size:12px;font-weight:700;color:var(--teal)">${instLabel(c.installments)} · كل قسط: ${fmt(ia)}</div>
+      <div style="display:flex;gap:4px;margin-top:6px;flex-wrap:wrap">${(c.payDates||[]).map(d=>`<span class="badge badge-blue" style="font-size:10px">📅 ${d}</span>`).join('')}</div>
+    </div>
+    <div class="notif-actions">${t.phone?`<a href="${waUrl}" target="_blank" class="btn-wa">💬 واتساب</a>`:''} ${t.email?`<a href="${mailUrl}" class="btn-email">📧 إيميل</a>`:''} ${t.phone?`<a href="${smsUrl}" class="btn-sms">📱 SMS</a>`:''}</div>
+  </div>`;
+}
+function reminderMsg(c){
+  const t=tenantById(c.tenantId),p=propById(c.propId),ia=instAmt(c),upcoming=getUpcoming([c].filter(x=>!x.terminated),1),next=upcoming[0];
+  return`السيد/ة ${t.name?.split('/')[0].trim()||''} المحترم/ة،\n\nتحية طيبة،\n\nنودّ تذكيركم بموعد دفع قسط الإيجار:\n\n🏢 العقار: ${p.name||''}\n💰 مبلغ القسط: ${fmt(ia)}\n📅 نظام الدفع: ${instLabel(c.installments)}\n${next?'⏰ الموعد القادم: '+next.due.toLocaleDateString('ar-JO',{year:'numeric',month:'long',day:'numeric'})+' (بعد '+next.daysUntil+' يوم)\n':''}\nمواعيد الاستحقاق: ${(c.payDates||[]).join(' — ')}\n\nنرجو الالتزام بالمواعيد المتفق عليها.\n\nمع الشكر والتقدير،\nهيثم عيسى — إدارة العقارات`;
+}
+
+function updateBadges(){const count=DB.contracts().filter(c=>!c.terminated&&(()=>{const d=daysLeft(c.end);return d>=0&&d<=30;})()).length;E('notif-badge').textContent=count||'';E('topbar-badge').textContent=count||'';}
+
+/* ===== DATE DISPLAY HELPER ===== */
+function updateDateDisplay(inputId, displayId){
+  const input=E(inputId);const disp=E(displayId);
+  if(!input||!disp)return;
+  disp.textContent=input.value?fmtDate(input.value):'';
+}
+
+/* ===== CONTRACT FORM ===== */
+function autoFillFromProp(){
+  const pid=E('contract-prop').value;if(!pid)return;
+  const p=propById(pid);
+  // Update location preview panel
+  const preview=E('contract-loc-preview');
+  if(preview){
+    const parts=[p.gov,p.district?'حي: '+p.district:'',p.basin?'حوض: '+p.basin:'',p.parcel?'قطعة: '+p.parcel:'',p.building?'بناية: '+p.building:'',p.unit?'وحدة: '+p.unit:''].filter(Boolean);
+    preview.innerHTML=parts.length>1?'<span style="color:var(--teal-d)">📍 '+parts.join(' · ')+'</span>':'<span style="color:var(--text-3);font-size:12px">لا توجد بيانات موقع — أضفها من صفحة العقارات</span>';
+  }
+  updateInstallmentPreview();
+}
+
+function autoCalcPayDates(){
+  const startVal=E('contract-start')?.value;
+  const inst=Number(E('contract-installments')?.value)||1;
+  if(!startVal)return;
+  const start=new Date(startVal+'T00:00:00');
+  const arMonths=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const day=start.getDate();
+  const startMonth=start.getMonth();
+  const intervals=Math.round(12/inst);
+  const dates=[];
+  for(let i=0;i<inst;i++){
+    const m=(startMonth+(i*intervals))%12;
+    dates.push(day+' '+arMonths[m]);
+  }
+  const pdField=E('contract-pay-dates');
+  if(pdField&&!pdField._manuallyEdited){
+    pdField.value=dates.join('، ');
+    pdField._manuallyEdited=false;
+  }
+  updateInstallmentPreview();
+}
+
+function updateInstallmentPreview(){
+  const rent=Number(V('contract-rent'))||0,inst=Number(E('contract-installments')?.value)||1;
+  const pdRaw=V('contract-pay-dates'),pds=pdRaw?pdRaw.split(/[,،]/).map(s=>s.trim()).filter(Boolean):[];
+  const prev=E('installment-preview'),content=E('preview-content');
+  if(rent<=0){prev.style.display='none';return;}
+  prev.style.display='block';
+  const ia=rent/inst;
+  let html=`<div class="preview-grid">`;
+  for(let i=0;i<inst;i++){html+=`<div class="preview-item"><div class="preview-item-num">القسط ${i+1}</div><div class="preview-item-amt">${fmt(ia)}</div>${pds[i]?`<div class="preview-item-date">📅 ${pds[i]}</div>`:''}</div>`;}
+  html+=`</div><div class="preview-summary"><div class="preview-summary-item">الإيجار السنوي: <strong>${fmt(rent)}</strong></div><div class="preview-summary-item">مبلغ كل قسط: <strong>${fmt(ia)}</strong></div></div>`;
+  content.innerHTML=html;
+}
+
+function addIncrementRow(from='',to='',rent=''){
+  const cont=E('increment-rows');const rowId='ir-'+(++St.incRowCount);
+  const div=document.createElement('div');div.className='increment-row';div.id=rowId;
+  div.innerHTML=`<input type="date" placeholder="من" value="${from}"><input type="date" placeholder="إلى" value="${to}"><input type="number" placeholder="الإيجار (د.أ)" value="${rent}"><button type="button" class="btn-icon danger" onclick="E('${rowId}').remove()">🗑</button>`;
+  cont.appendChild(div);
+}
+
+// addExtraConditionRow defined below with dropdown support
+
+function getIncrementSchedule(){
+  const rows=document.querySelectorAll('#increment-rows .increment-row'),sch=[];
+  rows.forEach(row=>{const ins=row.querySelectorAll('input');if(ins[0].value&&ins[1].value&&ins[2].value)sch.push({from:ins[0].value,to:ins[1].value,rent:Number(ins[2].value),tax:0});});
+  return sch;
+}
+
+function getExtraConditions(){
+  const rows=document.querySelectorAll('#extra-conditions-rows > div'),conds=[];
+  rows.forEach(row=>{const input=row.querySelector('input');if(input&&input.value.trim())conds.push(input.value.trim());});
+  return conds;
+}
+
+function populateContractSelects(){
+  E('contract-prop').innerHTML='<option value="">اختر عقاراً</option>'+DB.props().map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+  E('contract-tenant').innerHTML='<option value="">اختر مستأجراً</option>'+DB.tenants().map(t=>`<option value="${t.id}">${t.name.split('/')[0].trim()}</option>`).join('');
+  const today=new Date().toISOString().split('T')[0];
+  E('contract-start').value=today;E('contract-end').value='';
+  // Set contract number auto
+  if(!E('contract-id').value){
+    const y=new Date().getFullYear();const count=(DB.contracts().filter(c=>c.start?.startsWith(y)).length)+1;
+    E('contract-num').value=`${y}/${String(count).padStart(3,'0')}`;
+  }
+  E('contract-city').value='عمّان';
+  // Load saved signature
+  const saved=getSig();
+  if(saved){E('sig-status-banner').style.display='block';if(E('use-saved-sig-btn'))E('use-saved-sig-btn').hidden=false;}
+  else{E('sig-status-banner').style.display='none';if(E('use-saved-sig-btn'))E('use-saved-sig-btn').hidden=true;}
+}
+
+function editContract(id){
+  const c=DB.contracts().find(x=>x.id===id);if(!c){showToast('العقد غير موجود','error');return;}
+  // Open modal first to initialise selects
+  openModal('contract-modal');
+  // Wait for modal to fully render before populating
+  setTimeout(()=>{
+    E('contract-modal-title').textContent='تعديل العقد';
+    // Safe set helper (won't crash if element missing)
+    const sv=(id,val)=>{const el=E(id);if(el)el.value=val||'';};
+    sv('contract-id',c.id);
+    sv('contract-num',c.contractNum);
+    sv('contract-city',c.city||'عمّان');
+    // property and tenant dropdowns
+    if(E('contract-prop'))E('contract-prop').value=c.propId;
+    if(E('contract-tenant'))E('contract-tenant').value=c.tenantId;
+    // Trigger prop fill to update location preview
+    autoFillFromProp();
+    // Dates
+    sv('contract-start',c.start);
+    sv('contract-end',c.end==='2099-12-31'?'':c.end);
+    updateDateDisplay('contract-start','contract-start-display');
+    updateDateDisplay('contract-end','contract-end-display');
+    sv('contract-duration-text',c.durationText);
+    // Rent
+    sv('contract-rent',c.rent);
+    sv('contract-rent-words',c.rentWords);
+    sv('contract-deposit',c.deposit);
+    // Installments
+    if(E('contract-installments'))E('contract-installments').value=c.installments||1;
+    // Mark pay-dates as manually set so autoCalc won't overwrite
+    const pdField=E('contract-pay-dates');
+    if(pdField){pdField.value=(c.payDates||[]).join('، ');pdField._manuallyEdited=true;}
+    sv('contract-tax',c.taxPerYear);
+    // Increment
+    sv('contract-increment',c.increment);
+    sv('contract-original-rent',c.originalRent||c.rent);
+    // Set increment dropdowns if we can parse
+    if(c.increment){
+      const pctMatch=c.increment.match(/(\d+)%/);
+      const yrsMatch=c.increment.match(/(\d+)\s*سنو/);
+      if(pctMatch&&E('contract-incr-pct'))E('contract-incr-pct').value=pctMatch[1];
+      if(yrsMatch&&E('contract-incr-yrs'))E('contract-incr-yrs').value=yrsMatch[1];
+    }
+    sv('contract-purpose',c.purpose);
+    sv('contract-accessories',c.accessories);
+    sv('contract-notes',c.notes);
+    // Signed file label
+    if(c.signedContractFile&&E('contract-file-label'))
+      E('contract-file-label').textContent='✓ '+c.signedContractFile;
+    // Increment rows
+    if(E('increment-rows')){E('increment-rows').innerHTML='';St.incRowCount=0;}
+    (c.schedule||[]).forEach(s=>addIncrementRow(s.from,s.to,s.rent));
+    // Extra conditions
+    if(E('extra-conditions-rows')){E('extra-conditions-rows').innerHTML='';St.extraCondCount=0;}
+    (c.extraConditions||[]).forEach(cond=>addExtraConditionRow(cond));
+    updateInstallmentPreview();
+    // Load saved sig
+    const saved=getSig();
+    if(saved&&E('sig-status-banner')){E('sig-status-banner').style.display='block';}
+  },150);
+}
+
+function saveContract(){
+  const id=V('contract-id'),propId=E('contract-prop').value,tenantId=E('contract-tenant').value;
+  const start=V('contract-start'),endVal=V('contract-end'),end=endVal||'2099-12-31';
+  const rent=Number(V('contract-rent'));
+  if(!propId||!tenantId||!start||!rent){showToast('الرجاء ملء الحقول المطلوبة','error');return;}
+  const installments=Number(E('contract-installments').value)||1;
+  const payDatesRaw=V('contract-pay-dates');
+  const payDates=payDatesRaw?payDatesRaw.split(/[,،]/).map(s=>s.trim()).filter(Boolean):[];
+  const sch=getIncrementSchedule();
+  const extraConds=getExtraConditions();
+  // get signature from canvas
+  const canvas=E('sig-canvas');
+  const sigData=canvas&&!isCanvasEmpty(canvas)?canvas.toDataURL():(getSig()||'');
+
+  const data={
+    id:id||uid(),propId,tenantId,
+    contractNum:V('contract-num'),city:V('contract-city')||'عمّان',
+    // Location data is stored with the property; pull from selected prop
+    locCity:propById(propId).gov||'',locDistrict:propById(propId).district||'',locBasin:propById(propId).basin||'',
+    locParcel:propById(propId).parcel||'',locBuilding:propById(propId).building||'',locUnit:propById(propId).unit||'',
+    start,end,durationText:V('contract-duration-text'),
+    rent,rentWords:V('contract-rent-words'),deposit:Number(V('contract-deposit'))||0,
+    installments,payDates,taxPerYear:Number(V('contract-tax'))||0,
+    increment:V('contract-increment'),originalRent:Number(V('contract-original-rent'))||rent,
+    purpose:V('contract-purpose'),accessories:V('contract-accessories'),
+    extraConditions:extraConds,notes:V('contract-notes'),
+    schedule:sch.length>0?sch:undefined,
+    terminated:false,terminatedDate:'',terminatedReason:'',terminatedNotes:'',
+    signedContractFile:E('contract-file-label').textContent!=='اضغط لرفع العقد الموقّع (PDF أو صورة)'?E('contract-file-label').textContent.replace('✓ ',''):'',
+    ownerSignature:sigData,
+  };
+  const cs=DB.contracts(),idx=cs.findIndex(c=>c.id===id);
+  if(idx>=0)cs[idx]={...cs[idx],...data};else cs.push(data);
+  DB.set('contracts',cs);syncPropStatus();
+  closeModal('contract-modal');
+  E('contract-modal-title').textContent='إنشاء عقد إيجار جديد';
+  renderContracts();updateBadges();
+  showToast(id?'تم تعديل العقد ✓':'تم إنشاء العقد ✓','success');
+}
+
+/* ===== SIGNATURE PAD ===== */
+function initSigPad(canvasId,placeholder){
+  const canvas=E(canvasId);if(!canvas)return null;
+  const ctx=canvas.getContext('2d');
+  // Set canvas size
+  const rect=canvas.parentElement.getBoundingClientRect();
+  canvas.width=rect.width||500;canvas.height=150;
+  ctx.strokeStyle='#1a2030';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.lineJoin='round';
+  let drawing=false,lastX=0,lastY=0;
+  function getPos(e){
+    const r=canvas.getBoundingClientRect();
+    if(e.touches){return{x:e.touches[0].clientX-r.left,y:e.touches[0].clientY-r.top};}
+    return{x:e.clientX-r.left,y:e.clientY-r.top};
+  }
+  function start(e){e.preventDefault();drawing=true;const pos=getPos(e);lastX=pos.x;lastY=pos.y;if(placeholder)placeholder.style.display='none';}
+  function draw(e){e.preventDefault();if(!drawing)return;const pos=getPos(e);ctx.beginPath();ctx.moveTo(lastX,lastY);ctx.lineTo(pos.x,pos.y);ctx.stroke();lastX=pos.x;lastY=pos.y;}
+  function stop(){drawing=false;}
+  canvas.addEventListener('mousedown',start);canvas.addEventListener('mousemove',draw);canvas.addEventListener('mouseup',stop);canvas.addEventListener('mouseleave',stop);
+  canvas.addEventListener('touchstart',start,{passive:false});canvas.addEventListener('touchmove',draw,{passive:false});canvas.addEventListener('touchend',stop);
+  return{canvas,ctx,clear:()=>{ctx.clearRect(0,0,canvas.width,canvas.height);if(placeholder)placeholder.style.display='flex';}};
+}
+
+function isCanvasEmpty(canvas){
+  const ctx=canvas.getContext('2d');
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  return !data.some(v=>v!==0);
+}
+
+function clearSignature(){if(St.sigPad){St.sigPad.clear();}else{const c=E('sig-canvas');if(c){const ctx=c.getContext('2d');ctx.clearRect(0,0,c.width,c.height);const ph=E('sig-placeholder');if(ph)ph.style.display='flex';}}}
+function saveSignatureOnly(){
+  const canvas=E('sig-canvas');
+  if(!canvas||isCanvasEmpty(canvas)){showToast('الرجاء رسم التوقيع أولاً','error');return;}
+  saveSig(canvas.toDataURL());
+  showToast('تم حفظ التوقيع للاستخدام المستقبلي ✓','success');
+  E('sig-status-banner').style.display='block';
+  if(E('use-saved-sig-btn'))E('use-saved-sig-btn').hidden=false;
+}
+function loadSavedSignature(){
+  const saved=getSig();if(!saved){showToast('لا يوجد توقيع محفوظ','error');return;}
+  const canvas=E('sig-canvas');if(!canvas)return;
+  const img=new Image();img.onload=()=>{canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);const ph=E('sig-placeholder');if(ph)ph.style.display='none';};img.src=saved;
+}
+function clearSigMgr(){if(St.sigPadMgr)St.sigPadMgr.clear();else{const c=E('sig-canvas-mgr');if(c){c.getContext('2d').clearRect(0,0,c.width,c.height);const ph=E('sig-placeholder-mgr');if(ph)ph.style.display='flex';}}}
+function saveSigFromMgr(){
+  const canvas=E('sig-canvas-mgr');
+  if(!canvas||isCanvasEmpty(canvas)){showToast('الرجاء رسم التوقيع','error');return;}
+  saveSig(canvas.toDataURL());showToast('تم حفظ التوقيع ✓','success');closeModal('sig-modal');
+}
+function clearAllSignature(){clearSigStorage();showToast('تم حذف التوقيع المحفوظ','success');closeModal('sig-modal');}
+
+/* ===== CONTRACT PRINT (matches template) ===== */
+function buildContractHTML(c){
+  if(!c)return '';
+  const t=tenantById(c.tenantId),p=propById(c.propId),ia=instAmt(c);
+  const ownerName='هيثم عيسى عبد عليان';
+  const ownerNID='9810589058';
+
+  // Build installment schedule text (matches "كيفية أداء البدل" in template)
+  let installSchText='';
+  if(c.schedule&&c.schedule.length>1){
+    installSchText=c.schedule.map((s,i)=>`<div class="cp-schedule-row"><span class="cp-schedule-num">${i+1}.</span><span class="cp-schedule-text">من ${fmtDateAr(s.from)} ولغاية ${fmtDateAr(s.to)} مبلغ ${fmt(s.rent)} سنوياً${s.tax>0?' ومع ضريبة '+fmt(s.tax):''}.</span></div>`).join('');
+  } else {
+    installSchText=`<div class="cp-schedule-row"><span class="cp-schedule-num">1.</span><span class="cp-schedule-text">${fmt(c.rent)} سنوياً ${c.rentWords?`(${c.rentWords})`:''}${c.payDates?.length?` يُدفع على أقساط ${instLabel(c.installments)} في مواعيد: ${c.payDates.join('، ')}`:''}</span></div>`;
+  }
+
+  const sigHtml=c.ownerSignature?`<img src="${c.ownerSignature}" style="max-height:55px;max-width:100px;display:block;margin:0 auto" alt="توقيع المالك">`:'';
+
+  const defaultClauses=[
+    {label:'أولاً',text:'قد استلم المستأجر المأجور سالماً من كل عيب من الأبواب والشبابيك والزجاج والغالات بمفاتيحها والمغاسل والحنفيات والأدوات الصحية وأن جميع هذه الأشياء والتوابع خالية من كل عيب أو خلل ويتعهد المستأجر بتسليمها عند انتهاء الإيجارة كما استلمها.'},
+    {label:'ثانياً',text:'عند انتهاء مدة الإيجارة ، إذا لم يجد العقد كما هو مذكور بهذا البند ، فعلى المستأجر أن يأخذ وصلاً خطياً من المؤجر يتضمن استلامه المأجور وتوابعه سالماً ، ويحال للمأجور للمستأجر بانتهائها والمشعر المؤجر بذلك قبل ثلاثة أشهر من انتهاء هذه الإيجارة أو بانتهائها السنة التي يجدد العقد بها بحكم هذا البند بها وحال لوجد عيباً في المأجور أو تلفاً في التوابع أو خللاً فيها أو في أيٍّ منها فعلى المستأجر أن يصل لحكمه وهو مصدق في قوله من جهة وجود العيب والتلف وبمقدار ما ينفقه على ذلك السبيل على المستأجر ويعود بما ينفق على المستأجر ولا مبرر قبول المستأجر للاعتراض على ذلك كما يجب على المستأجر في حالة انتهاء مدة العقد وعدم رغبته في تجديده إخبار المؤجر بذلك كتابةً قبل انتهاء العقد بثلاثة أشهر على الأقل وإلا يعتبر مستأجراً للمأجور لمدة سنة أخرى إذا أراد المؤجر ذلك.'},
+    {label:'ثالثاً',text:'ليس للمستأجر الحق بتأجير المأجور أو جزء منه للغير أو إدخال شريك أو شركة معه في المأجور أو التخلي عنه كلياً أو جزئياً بدون موافقة المؤجر الخطية.'},
+    {label:'رابعاً',text:'لا يحق للمستأجر أن يحدث أي تغيير في المأجور من هدم أو بناء أو فتح شبابيك أو إحداث سده أو تغيير في الأبواب والشبابيك والحنفيات وغيرها إلا بموافقة المؤجر الخطية.'},
+    {label:'خامساً',text:'عموم ما يحصل في المأجور من عطل أو عيب كخراب في المجاري أو التمديدات أو أي من المرافق العامة الملحقة بالمأجور فيعود تصليحه على المستأجر ولا يحق له أن يطالب المؤجر بأي من التعويضات كما لا يحق لـه أن يطالب المؤجر بأي تعويضات أو ضرر أو عطل مهما كان نوعه بسبب أي تعطيل أو خلل يحصل في المرافق العامة الملحقة بالعمارة.'},
+    {label:'سادساً',text:'إذا امتنع أو تأخر المستأجر عن دفع قسط من الأقساط في ميعاد استحقاقه فتصبح جميع الأقساط الأخرى مستحقة الأداء حالاً وللمؤجر أيضاً الحق والخيار بفسخ هذا العقد واستلام المأجور وتأجيره للغير وله الحق أن يؤاجره بالبدل الذي يراه مناسباً وعلى أن يعود بالفرق بين البدلين على المستأجر بحال نقصان البدل الثاني عن الأول وهو مصدق من هذه الجهة بقوله وبلا يمين.'}
+  ];
+  const page2Clauses=[
+    {label:'سابعاً',text:'بحال حدوث أمر من الأمرين المذكورين في البندين الخامس والسادس من هذا العقد فإن للمؤجر الحق أيضاً أن يضع بده على أموال المستأجر الموجودة في المأجور في المكان الذي يراه مناسباً واستيفاء حقوقه من شأنها ولا يحق للمستأجر أن يراجع المؤجر في ذلك لأنها من جملة ضماناته تجاه المؤجر.'},
+    {label:'ثامناً',text:'للمؤجر أن يبني علوياً فوق المأجور أو بقربه مهما اقتضى له ذلك وأن يعمل جميع التصليحات والترميمات التي يريدها في المأجور أو في الفترة أو في مدة هذه الإيجارة سواء كان التمديد بالاتفاق الطرفين أو بحكم القانون أو بقوة هذا العقد كما هو مذكور في البند الثاني في هذه الحالات وفي غير هذه الحالات يكون للمستأجر أي حق قبل أي طلب هبط أو ضرر أو تنزل في الإجارة.'},
+    {label:'تاسعاً',text:'جميع ما يعمله المستأجر من التنظيمات أو تصليحات وودضعه بورسلين أو غيره وجميع الأشياء الثابتة التي يكون قد انفقها عليه يكون المؤجر مخيراً إما أن يأخذها كما في بدون مقابل أو بطلب إعادة المأجور إلى ما كان عليه المستأجر وعند الإعادة تكون نفقات الإعادة عائدة على المستأجر وللمؤجر أن يبعد المأجور إلى ما كان عليه على حساب المستأجر وما كان عليه على حساب المستأجر ويلزمه الإعادة بدون يمين وبدون إنذار أيضاً.'},
+    {label:'عاشراً',text:'لا يجوز للمستأجر أن يشغل المأجور لغير الغاية التي استأجرها لأجلها أو أن يستعملها فيما يخالف الشرع والقانون وأنظمة وآداب البلاد العامة.'},
+    {label:'أحد عشر',text:'في أي حالة حدوث أن المستأجر في هذا العقد أكثر من شخص واحد فيعتبرون متضامنين في جميع أحكامه والتزاماته ، وأن أي تبليغ لأحدهم يعتبر تبليغاً بمثابة تبليغاً لهم جميعاً كما أن كل واحد منهم يعتبر أيضاً ملزماً ومسؤولاً بالقيام بكافة الالتزامات التي عليه وعلى الآخرين وكذلك الحال في حالة كون المستأجر شركة أو المؤجر شركة فالشخص المعنوي أو الشخص المادي الذي يوقع ويعتبرون مسؤولاً وبالتكافل والتضامن معها بجميع مسؤوليات المستأجر في هذا العقد وما يترتب عليه من الالتزامات فيه وذلك خلال مدة هذا العقد وأية مدة أخرى تتجدد اليها.'},
+    {label:'اثنا عشر',text:'لا حاجة لتبادل أي اخطار أو إنذار بين الفرقاء في هذا العقد إلا في الحالات التي نص هذا العقد على ذلك.'},
+    {label:'ثالث عشر',text:'يسقط المستأجر من الآن ادعاء كذب الإقرار في هذا العقد كلياً أو جزئياً ، وفيما يتبرع منه عنه من كمبيالات وشبكات ومستندات من أجل وفاءً وتسديد الإجارة المتربية في هذا العقد ويسقط حق الطلب ويحلف المؤجر اليمين على ذلك وتلك المستندات المتفرعة منها مما كان نوعها من أمور ومواد كلها أو بعضها.'},
+    {label:'رابع عشر',text:'ثمن المياه والكهرباء وضريبة المعارف وأجور الأمتصاصية الضامة وجميع الضرائب والرسوم والتي ينص عليها القانون يكون المستأجر ملزماً بدفعها جميعاً.'},
+    {label:'خامس عشر',text:'لا يحق للمستأجر أن يظهر أي بروز للفترينات أو الديكور خارج مساحة المأجور كما لا يحق له استعمال أو أشغال الأعمدة وواجهة الجدار الفاصل بين المحلات.'}
+  ];
+
+  return`
+  <div class="cp-masthead">
+    <div class="cp-title">عقد إيجار</div>
+  </div>
+
+  <div class="cp-field-row"><span class="cp-label">المؤجر :</span><span class="cp-value">${ownerName} (رقم وطني: ${ownerNID})</span></div>
+  <div class="cp-field-row"><span class="cp-label">المستأجر :</span></div>
+  <div class="cp-field-row cp-indent"><span class="cp-label">1.</span><span class="cp-value">${t.name||''} ${t.nid?`(رقم وطني: ${t.nid})`:''}</span></div>
+  <div class="cp-field-row cp-indent"><span class="cp-label">2.</span><span class="cp-value">${t.partner||''}</span></div>
+
+  <div style="margin:10px 0 6px"><strong>موقع المأجور :</strong></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 16px;font-size:13px;margin-bottom:6px">
+    <div class="cp-field-row"><span class="cp-label">المدينة:</span><span class="cp-value">${c.locCity||''}</span></div>
+    <div class="cp-field-row"><span class="cp-label">الحي:</span><span class="cp-value">${c.locDistrict||''}</span></div>
+    <div class="cp-field-row"><span class="cp-label">رقم الحوض:</span><span class="cp-value">${c.locBasin||''}</span></div>
+    <div class="cp-field-row"><span class="cp-label">رقم القطعة:</span><span class="cp-value">${c.locParcel||''}</span></div>
+    <div class="cp-field-row"><span class="cp-label">رقم البناية:</span><span class="cp-value">${c.locBuilding||''}</span></div>
+    <div class="cp-field-row"><span class="cp-label">رقم الشقة / المحل:</span><span class="cp-value">${c.locUnit||''}</span></div>
+  </div>
+
+  <div class="cp-field-row"><span class="cp-label">كيفية استعمال المأجور :</span><span class="cp-value">${c.purpose||''}</span></div>
+  <div class="cp-field-row"><span class="cp-label">تاريخ ابتداء الإيجار :</span><span class="cp-value">${fmtDateAr(c.start)} ولغاية ${c.end==='2099-12-31'?'مفتوح':fmtDateAr(c.end)}</span></div>
+  <div class="cp-field-row"><span class="cp-label">مدة الإيجار :</span><span class="cp-value">${c.durationText||''}</span></div>
+  <div class="cp-field-row"><span class="cp-label">بدل الإيجار :</span><span class="cp-value">${fmt(c.rent)} سنوياً ${c.rentWords?`(${c.rentWords})`:''}${c.taxPerYear>0?` — ضريبة سنوية: ${fmt(c.taxPerYear)}`:''}</span></div>
+
+  <div style="margin:8px 0 4px"><strong>كيفية أداء البدل :</strong></div>
+  <div class="cp-schedule-block">${installSchText}</div>
+
+  <div class="cp-field-row"><span class="cp-label">توابع المأجور الصائر تسليمها إلى المستأجر :</span><span class="cp-value">${c.accessories||''}</span></div>
+
+  <div style="margin:10px 0;font-size:13px">بموجب هذا العقد المُوقَّع منا الطرفين برضانا واتفاقنا وعلى وجه المحرر أعلاه وبموجب الشروط الآتية قد تم هذا العقد</div>
+
+  <div class="cp-section-title">الشروط</div>
+  <div class="cp-clauses">
+    ${defaultClauses.map(cl=>`<div class="cp-clause"><span class="cp-clause-label">${cl.label} —</span><span class="cp-clause-text">${cl.text}</span></div>`).join('')}
+  </div>
+
+  <!-- PAGE BREAK -->
+  <div class="cp-page-break"></div>
+
+  <div class="cp-clauses" style="margin-top:10px">
+    ${page2Clauses.map(cl=>`<div class="cp-clause"><span class="cp-clause-label">${cl.label} —</span><span class="cp-clause-text">${cl.text}</span></div>`).join('')}
+  </div>
+
+  ${(c.extraConditions&&c.extraConditions.length>0)?`
+  <div class="cp-extra-title">شروط إضافية :</div>
+  ${c.extraConditions.map((cond,i)=>`<div class="cp-extra-line"><span class="cp-extra-num">${i+1}-</span><span class="cp-extra-val">${cond}</span></div>`).join('')}
+  `:'<div style="height:80px"></div>'}
+
+  <div class="cp-agreement">على هذه الشروط تم الاتفاق وقبول الطرفين بتاريخ ${fmtDateAr(c.start)}</div>
+
+  <div class="cp-sig-section">
+    <div class="cp-sig-box">
+      <div class="cp-sig-label">شاهد</div>
+      <div class="cp-sig-space"></div>
+      <div class="cp-sig-name">الاسم: .........................</div>
+    </div>
+    <div class="cp-sig-box">
+      <div class="cp-sig-label">شاهد</div>
+      <div class="cp-sig-space"></div>
+      <div class="cp-sig-name">الاسم: .........................</div>
+    </div>
+    <div class="cp-sig-box">
+      <div class="cp-sig-label">المستأجر</div>
+      <div class="cp-sig-space"></div>
+      <div class="cp-sig-name">${t.name?.split('/')[0].trim()||''}</div>
+      ${t.partner?`<div class="cp-sig-name" style="margin-top:4px">${t.partner.split('(')[0].trim()}</div>`:''}
+    </div>
+    <div class="cp-sig-box">
+      <div class="cp-sig-label">المؤجر</div>
+      <div class="cp-sig-space">${sigHtml}</div>
+      <div class="cp-sig-name">${ownerName}</div>
+    </div>
+  </div>`;
+}
+
+function printContractById(id){
+  const c=DB.contracts().find(x=>x.id===id);if(!c)return;
+  E('contract-print-content').innerHTML=buildContractHTML(c);
+  E('print-contract-overlay').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function previewAndPrintContract(){
+  // Build from current form values without saving
+  const propId=E('contract-prop').value,tenantId=E('contract-tenant').value;
+  if(!propId||!tenantId){showToast('الرجاء اختيار العقار والمستأجر أولاً','error');return;}
+  const canvas=E('sig-canvas');
+  const sigData=canvas&&!isCanvasEmpty(canvas)?canvas.toDataURL():(getSig()||'');
+  const draftC={
+    id:'draft',propId,tenantId,
+    contractNum:V('contract-num'),city:V('contract-city'),
+    // Location data is stored with the property; pull from selected prop
+    locCity:propById(propId).gov||'',locDistrict:propById(propId).district||'',locBasin:propById(propId).basin||'',
+    locParcel:propById(propId).parcel||'',locBuilding:propById(propId).building||'',locUnit:propById(propId).unit||'',
+    start:V('contract-start')||new Date().toISOString().split('T')[0],
+    end:V('contract-end')||'2099-12-31',durationText:V('contract-duration-text'),
+    rent:Number(V('contract-rent'))||0,rentWords:V('contract-rent-words'),deposit:0,
+    installments:Number(E('contract-installments').value)||1,
+    payDates:V('contract-pay-dates').split(/[,،]/).map(s=>s.trim()).filter(Boolean),
+    taxPerYear:Number(V('contract-tax'))||0,
+    increment:V('contract-increment'),originalRent:Number(V('contract-original-rent'))||0,
+    purpose:V('contract-purpose'),accessories:V('contract-accessories'),
+    extraConditions:getExtraConditions(),notes:V('contract-notes'),
+    schedule:getIncrementSchedule(),ownerSignature:sigData
+  };
+  E('contract-print-content').innerHTML=buildContractHTML(draftC);
+  E('print-contract-overlay').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closePrintView(){E('print-contract-overlay').style.display='none';document.body.style.overflow='';}
+
+/* ===== PAYMENTS ===== */
+function populatePaymentContracts(){
+  const cs=DB.contracts().filter(c=>!c.terminated&&daysLeft(c.end)>=0);
+  E('payment-contract').innerHTML='<option value="">اختر عقد/مستأجر</option>'+cs.map(c=>{const t=tenantById(c.tenantId),p=propById(c.propId);return`<option value="${c.id}">${t.name?.split('/')[0].trim()||'—'} — ${p.name||'—'}</option>`;}).join('');
+  E('payment-date').value=new Date().toISOString().split('T')[0];
+}
+function savePayment(){
+  const cId=E('payment-contract').value,amount=Number(V('payment-amount'));
+  if(!cId||!amount){showToast('الرجاء تحديد العقد والمبلغ','error');return;}
+  const proofFile=E('payment-proof-file')?.files[0];
+  const proofFileName=proofFile?proofFile.name:'';
+  const data={id:uid(),contractId:cId,type:E('payment-type').value,method:E('payment-method').value,amount,date:V('payment-date'),ref:V('payment-ref'),notes:V('payment-notes'),proofFile:proofFileName};
+  DB.set('payments',[...DB.payments(),data]);
+  closeModal('payment-modal');renderFinance();updateBadges();
+  showToast('تم تسجيل الدفعة ✓','success');
+}
+
+/* ===== PROPERTY CRUD ===== */
+function editProperty(id){
+  const p=DB.props().find(x=>x.id===id);if(!p)return;
+  E('property-modal-title').textContent='تعديل العقار';E('prop-id').value=p.id;
+  E('prop-name').value=p.name;E('prop-type').value=p.type;E('prop-gov').value=p.gov;
+  E('prop-district').value=p.district||'';E('prop-basin').value=p.basin||'';
+  E('prop-parcel').value=p.parcel||'';E('prop-building').value=p.building||'';
+  E('prop-unit').value=p.unit||'';E('prop-address').value=p.address||'';
+  E('prop-area').value=p.area||'';E('prop-notes').value=p.notes||'';
+  openModal('property-modal');
+}
+function saveProperty(){
+  const id=V('prop-id');
+  const data={id:id||uid(),name:V('prop-name'),type:E('prop-type').value,gov:E('prop-gov').value,district:V('prop-district'),basin:V('prop-basin'),parcel:V('prop-parcel'),building:V('prop-building'),unit:V('prop-unit'),address:V('prop-address'),area:Number(V('prop-area'))||0,notes:V('prop-notes')};
+  if(!data.name){showToast('الرجاء إدخال اسم العقار','error');return;}
+  const props=DB.props(),idx=props.findIndex(p=>p.id===id);
+  if(idx>=0)props[idx]={...props[idx],...data};else props.push(data);
+  DB.set('props',props);syncPropStatus();closeModal('property-modal');
+  E('prop-id').value='';E('property-modal-title').textContent='إضافة عقار جديد';
+  renderProperties();showToast(id?'تم تعديل العقار ✓':'تم إضافة العقار ✓','success');
+}
+
+/* ===== TENANT CRUD ===== */
+function editTenant(id){
+  const t=DB.tenants().find(x=>x.id===id);if(!t)return;
+  E('tenant-modal-title').textContent='تعديل المستأجر';E('tenant-id').value=t.id;
+  E('tenant-name').value=t.name;E('tenant-phone').value=t.phone||'';E('tenant-email').value=t.email||'';E('tenant-nid').value=t.nid||'';E('tenant-notes').value=t.notes||'';E('tenant-partner').value=t.partner||'';
+  openModal('tenant-modal');
+}
+function saveTenant(){
+  const id=V('tenant-id');
+  const data={id:id||uid(),name:V('tenant-name'),phone:V('tenant-phone'),email:V('tenant-email'),nid:V('tenant-nid'),notes:V('tenant-notes'),partner:V('tenant-partner')};
+  if(!data.name){showToast('الرجاء إدخال الاسم','error');return;}
+  const tenants=DB.tenants(),idx=tenants.findIndex(t=>t.id===id);
+  if(idx>=0)tenants[idx]=data;else tenants.push(data);
+  DB.set('tenants',tenants);closeModal('tenant-modal');
+  E('tenant-id').value='';E('tenant-modal-title').textContent='إضافة مستأجر جديد';
+  renderTenants();showToast(id?'تم تعديل المستأجر ✓':'تم إضافة المستأجر ✓','success');
+}
+
+/* ===== EXPENSE CRUD ===== */
+function populateExpenseProp(){E('expense-prop').innerHTML='<option value="">عام</option>'+DB.props().map(p=>`<option value="${p.id}">${p.name}</option>`).join('');E('expense-date').value=new Date().toISOString().split('T')[0];}
+function saveExpense(){
+  const amount=Number(V('expense-amount'));if(!amount){showToast('الرجاء إدخال المبلغ','error');return;}
+  DB.set('expenses',[...DB.expenses(),{id:uid(),type:E('expense-type').value,propId:E('expense-prop').value,amount,date:V('expense-date'),notes:V('expense-notes')}]);
+  closeModal('expense-modal');renderFinance();showToast('تم تسجيل المصروف ✓','success');
+}
+
+/* ===== SEND COMMS ===== */
+function sendWA(id){const c=DB.contracts().find(x=>x.id===id);if(!c)return;const t=tenantById(c.tenantId);if(!t.phone){showToast('لا يوجد رقم هاتف','error');return;}window.open(`https://wa.me/962${t.phone.replace(/^0/,'')}?text=${encodeURIComponent(reminderMsg(c))}`,'_blank');}
+function sendMail(id){const c=DB.contracts().find(x=>x.id===id);if(!c)return;const t=tenantById(c.tenantId),p=propById(c.propId);window.open(`mailto:${t.email||''}?subject=${encodeURIComponent('تذكير بموعد دفع الإيجار — '+p.name)}&body=${encodeURIComponent(reminderMsg(c))}`);}
+
+/* ===== DELETE ===== */
+function confirmDelete(type,id){
+  const msgs={prop:'هل أنت متأكد من حذف هذا العقار؟',tenant:'حذف بيانات هذا المستأجر؟',contract:'حذف هذا العقد نهائياً؟',expense:'حذف هذا المصروف؟',payment:'حذف هذه الدفعة؟'};
+  E('delete-message').textContent=msgs[type]||'تأكيد الحذف؟';
+  E('delete-confirm-btn').onclick=()=>{doDelete(type,id);closeModal('delete-modal');};
+  openModal('delete-modal');
+}
+function doDelete(type,id){
+  ({
+    prop:()=>{DB.set('props',DB.props().filter(p=>p.id!==id));renderProperties();},
+    tenant:()=>{DB.set('tenants',DB.tenants().filter(t=>t.id!==id));renderTenants();},
+    contract:()=>{DB.set('contracts',DB.contracts().filter(c=>c.id!==id));syncPropStatus();renderContracts();updateBadges();},
+    expense:()=>{DB.set('expenses',DB.expenses().filter(e=>e.id!==id));renderFinance();},
+    payment:()=>{DB.set('payments',DB.payments().filter(p=>p.id!==id));renderFinance();}
+  }[type]||(() => {}))();
+  showToast('تم الحذف ✓','success');
+}
+
+/* ===== MODALS ===== */
+function openModal(id){
+  if(id==='contract-modal'){populateContractSelects();E('increment-rows').innerHTML='';E('extra-conditions-rows').innerHTML='';St.incRowCount=0;St.extraCondCount=0;E('installment-preview').style.display='none';setTimeout(()=>{St.sigPad=initSigPad('sig-canvas',E('sig-placeholder'));},100);}
+  if(id==='expense-modal')populateExpenseProp();
+  if(id==='tenant-modal'){
+    const lbl=E('tenant-nid-file-label');if(lbl)lbl.textContent='اضغط لرفع صورة الهوية (صورة أو PDF)';
+    const area=E('tenant-nid-upload-area');if(area)area.classList.remove('has-file');
+    const prev=E('tenant-nid-preview');if(prev)prev.style.display='none';
+    const fp=E('tenant-nid-file');if(fp)fp.value='';
+  }
+  if(id==='payment-modal'){populatePaymentContracts();
+    const lbl=E('payment-proof-label');if(lbl)lbl.textContent='اضغط لرفع صورة الإيصال أو التحويل (صورة أو PDF)';
+    const area=E('payment-proof-area');if(area)area.classList.remove('has-file');
+    const prev=E('payment-proof-preview');if(prev)prev.style.display='none';
+    const fp=E('payment-proof-file');if(fp)fp.value='';
+  }
+  if(id==='sig-modal'){setTimeout(()=>{St.sigPadMgr=initSigPad('sig-canvas-mgr',E('sig-placeholder-mgr'));const saved=getSig();if(saved){E('current-sig-preview').style.display='block';E('current-sig-img').src=saved;}else{E('current-sig-preview').style.display='none';}},100);}
+  E(id).classList.add('open');document.body.style.overflow='hidden';
+}
+function closeModal(id){E(id).classList.remove('open');document.body.style.overflow='';}
+document.querySelectorAll('.modal-backdrop').forEach(b=>b.addEventListener('click',e=>{if(e.target===b)closeModal(b.id);}));
+
+/* ===== FILTERS ===== */
+function setFilter(type,val,btn){
+  St.filters[type]=val;btn.closest('.filter-pills').querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');
+  if(type==='prop')renderProperties();if(type==='contract')renderContracts();
+}
+
+/* ===== UTILS ===== */
+function showToast(msg,type=''){const t=E('toast');t.textContent=msg;t.className='toast show '+type;setTimeout(()=>t.className='toast',3200);}
+function handleFileUpload(inputId,labelId){const file=E(inputId).files[0];if(file){E(labelId).textContent='✓ '+file.name;E(inputId).closest('.upload-area').classList.add('has-file');}}
+
+
+/* ===== TENANT ID UPLOAD ===== */
+function handleTenantIdUpload(){
+  const file=E('tenant-nid-file')?.files[0];if(!file)return;
+  const label=E('tenant-nid-file-label');const preview=E('tenant-nid-preview');const img=E('tenant-nid-img');const fname=E('tenant-nid-filename');
+  if(label)label.textContent='✓ '+file.name;
+  E('tenant-nid-upload-area').classList.add('has-file');
+  if(file.type.startsWith('image/')){
+    const reader=new FileReader();reader.onload=e=>{img.src=e.target.result;preview.style.display='block';};reader.readAsDataURL(file);
+  } else {if(preview)preview.style.display='block';if(img)img.style.display='none';if(fname)fname.textContent='📄 '+file.name;}
+}
+
+/* ===== PAYMENT PROOF UPLOAD ===== */
+function handlePaymentProofUpload(){
+  const file=E('payment-proof-file')?.files[0];if(!file)return;
+  const label=E('payment-proof-label');const preview=E('payment-proof-preview');const img=E('payment-proof-img');const fname=E('payment-proof-filename');
+  if(label)label.textContent='✓ '+file.name;
+  E('payment-proof-area').classList.add('has-file');
+  if(file.type.startsWith('image/')){
+    const reader=new FileReader();reader.onload=e=>{if(img){img.src=e.target.result;img.style.display='block';}if(preview)preview.style.display='block';};reader.readAsDataURL(file);
+  } else {if(preview)preview.style.display='block';if(img)img.style.display='none';if(fname)fname.textContent='📄 '+file.name;}
+}
+
+/* ===== AUTO-GENERATE INCREMENT SCHEDULE ===== */
+function autoGenSchedule(){
+  const startVal=E('contract-start')?.value;const endVal=E('contract-end')?.value;
+  // Use contract-rent as the base (original-rent field is now hidden)
+  const baseRent=Number(V('contract-rent'))||0;
+  const pct=Number(E('contract-incr-pct')?.value)||0;
+  const yrs=Number(E('contract-incr-yrs')?.value)||3;
+  // Update description field
+  if(pct>0&&E('contract-increment'))E('contract-increment').value=pct+'% كل '+yrs+(yrs===1?' سنة':' سنوات');
+  if(!startVal||!pct||!baseRent){E('increment-rows').innerHTML='';E('increment-preview').style.display='none';return;}
+  const start=new Date(startVal+'T00:00:00');
+  const endDate=endVal&&endVal!=='2099-12-31'?new Date(endVal+'T00:00:00'):new Date(start.getFullYear()+30,start.getMonth(),start.getDate());
+  // Clear existing rows
+  E('increment-rows').innerHTML='';St.incRowCount=0;
+  let curDate=new Date(start),curRent=baseRent,periods=[];
+  while(curDate<endDate){
+    const nextDate=new Date(curDate.getFullYear()+yrs,curDate.getMonth(),curDate.getDate());
+    const periodEnd=nextDate>endDate?endDate:new Date(nextDate.getTime()-86400000);
+    periods.push({from:curDate.toISOString().split('T')[0],to:periodEnd.toISOString().split('T')[0],rent:Math.round(curRent*100)/100});
+    addIncrementRow(curDate.toISOString().split('T')[0],periodEnd.toISOString().split('T')[0],Math.round(curRent*100)/100);
+    curRent=curRent*(1+pct/100);curDate=nextDate;
+    if(periods.length>=10)break;
+  }
+  // Show preview
+  const preview=E('increment-preview');if(preview){preview.style.display='block';preview.innerHTML='<strong>ملخص الزيادات:</strong> '+periods.map((p,i)=>fmtDate(p.from)+' → '+fmtDate(p.to)+' = <strong>'+fmt(p.rent)+'</strong>').join(' | ');}
+  // Check if needs to notify
+  const currentPeriod=periods.find(p=>new Date()>=new Date(p.from)&&new Date()<=new Date(p.to));
+  if(currentPeriod){const curRentField=E('contract-rent');if(curRentField&&!curRentField._locked)curRentField.value=currentPeriod.rent;updateInstallmentPreview();}
+}
+
+// autoFillFromProp defined above
+
+/* ===== SETTINGS — SAVED CONDITIONS ===== */
+function getSavedConditions(){return JSON.parse(localStorage.getItem('iq_conditions')||'["يدفع المستأجر مبلغ ضريبة الدخل العقاري عن كل سنة","لا يجدد العقد تلقائياً إلا بموافقة خطية من المالك","يلتزم المستأجر بدفع فاتورة المياه والكهرباء","يمنع استخدام المأجور لأغراض مخالفة للقانون والآداب العامة"]');}
+function saveSavedConditions(conds){localStorage.setItem('iq_conditions',JSON.stringify(conds));}
+
+function renderSettings(){
+  // Signature preview
+  const sig=getSig();const sigPrev=E('settings-sig-preview');const sigImg=E('settings-sig-img');
+  if(sig&&sigPrev&&sigImg){sigPrev.style.display='block';sigImg.src=sig;}else if(sigPrev){sigPrev.style.display='none';}
+  // Conditions list
+  const conds=getSavedConditions();const list=E('saved-conditions-list');if(!list)return;
+  if(conds.length===0){list.innerHTML='<div style="color:var(--text-3);font-size:13px;padding:10px 0">لا توجد شروط محفوظة. اضغط "+ إضافة شرط" لإضافة شروط متكررة.</div>';return;}
+  list.innerHTML=conds.map((c,i)=>`<div style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg);border-radius:8px;margin-bottom:8px;border:1px solid var(--border)">
+    <span style="font-size:13px;font-weight:700;color:var(--teal);flex-shrink:0">${i+1}.</span>
+    <input type="text" value="${c.replace(/"/g,'&quot;')}" onchange="updateSavedCondition(${i},this.value)" style="flex:1;padding:7px 12px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:13px;background:var(--card);direction:rtl">
+    <button class="btn-icon danger" onclick="deleteSavedCondition(${i})" title="حذف">🗑</button>
+  </div>`).join('');
+}
+
+function addSavedCondition(){
+  const conds=getSavedConditions();conds.push('');saveSavedConditions(conds);renderSettings();
+  const inputs=document.querySelectorAll('#saved-conditions-list input');if(inputs.length)inputs[inputs.length-1].focus();
+}
+function updateSavedCondition(i,val){const conds=getSavedConditions();conds[i]=val;saveSavedConditions(conds);}
+function deleteSavedCondition(i){const conds=getSavedConditions();conds.splice(i,1);saveSavedConditions(conds);renderSettings();}
+
+/* ===== EXTRA CONDITIONS WITH SAVED DROPDOWN ===== */
+function addExtraConditionRow(val=''){
+  const conds=getSavedConditions();
+  const cont=E('extra-conditions-rows');const rowId='ec-'+(++St.extraCondCount);
+  const div=document.createElement('div');div.style.cssText='display:flex;gap:8px;align-items:center;margin-bottom:8px';div.id=rowId;
+  const optsHtml=conds.map((c,i)=>`<option value="${c.replace(/"/g,'&quot;')}">${c.slice(0,60)}${c.length>60?'...':''}</option>`).join('');
+  div.innerHTML=`<span style="font-size:13px;font-weight:700;color:var(--text-2);flex-shrink:0">${St.extraCondCount}.</span>
+    <div style="flex:1;display:flex;flex-direction:column;gap:4px">
+      <select onchange="this.nextElementSibling.value=this.value;this.selectedIndex=0" style="padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--font);font-size:12px;color:var(--text-2);background:var(--card);direction:rtl">
+        <option value="">— اختر شرطاً محفوظاً أو اكتب شرطاً جديداً —</option>${optsHtml}
+      </select>
+      <input type="text" placeholder="أدخل الشرط الإضافي..." value="${val}" style="flex:1;padding:9px 14px;border:1.5px solid var(--border);border-radius:10px;font-family:var(--font);font-size:14px;color:var(--text);background:var(--card);outline:none;direction:rtl;">
+    </div>
+    <button type="button" class="btn-icon danger" onclick="E('${rowId}').remove()">🗑</button>`;
+  cont.appendChild(div);
+}
+
+function getExtraConditions(){
+  const rows=document.querySelectorAll('#extra-conditions-rows > div'),conds=[];
+  rows.forEach(row=>{const input=row.querySelector('input[type=text]');if(input&&input.value.trim())conds.push(input.value.trim());});
+  return conds;
+}
+
+/* ===== BACKUP & RECOVERY ===== */
+function exportAllData(){
+  const data={
+    version:5,
+    exportDate:new Date().toISOString(),
+    props:DB.props(),
+    tenants:DB.tenants(),
+    contracts:DB.contracts(),
+    expenses:DB.expenses(),
+    payments:DB.payments(),
+    conditions:JSON.parse(localStorage.getItem('iq_conditions')||'[]'),
+    signature:getSig()||null
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;
+  a.download='عقاراتي_backup_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(url);
+  showToast('تم تصدير النسخة الاحتياطية ✓','success');
+}
+
+function importAllData(input){
+  const file=input.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const data=JSON.parse(e.target.result);
+      if(!data.props||!data.contracts){showToast('ملف غير صالح','error');return;}
+      if(!confirm('سيتم استبدال جميع البيانات الحالية بالبيانات المستوردة. هل أنت متأكد؟'))return;
+      if(data.props)DB.set('props',data.props);
+      if(data.tenants)DB.set('tenants',data.tenants);
+      if(data.contracts)DB.set('contracts',data.contracts);
+      if(data.expenses)DB.set('expenses',data.expenses);
+      if(data.payments)DB.set('payments',data.payments);
+      if(data.conditions)localStorage.setItem('iq_conditions',JSON.stringify(data.conditions));
+      if(data.signature)saveSig(data.signature);
+      syncPropStatus();
+      navigate('dashboard');
+      showToast('تم استيراد البيانات بنجاح ✓','success');
+      renderSettings();
+    }catch(err){showToast('خطأ في قراءة الملف: '+err.message,'error');}
+  };
+  reader.readAsText(file);
+  input.value='';
+}
+
+function exportCSV(type){
+  let rows=[],filename='';
+  const esc=v=>{const s=String(v||'').replace(/"/g,'""');return `"${s}"`;};
+  if(type==='contracts'||type==='all'){
+    const h=['رقم العقد','العقار','المستأجر','تاريخ البداية','تاريخ الانتهاء','الإيجار السنوي','عدد الأقساط','الضريبة','الحالة'];
+    rows.push(h.join(','));
+    DB.contracts().forEach(c=>{
+      const t=tenantById(c.tenantId),p=propById(c.propId);
+      rows.push([esc(c.contractNum),esc(p.name),esc(t.name),esc(fmtDate(c.start)),esc(c.end==='2099-12-31'?'مفتوح':fmtDate(c.end)),esc(c.rent),esc(c.installments),esc(c.taxPerYear),esc(cStatus(c))].join(','));
+    });
+    filename='عقود';
+  }
+  if(type==='payments'){
+    const h=['التاريخ','المستأجر','العقار','النوع','المبلغ','طريقة الدفع','الإيصال','ملاحظات'];
+    rows.push(h.join(','));
+    DB.payments().forEach(p=>{
+      const c=DB.contracts().find(x=>x.id===p.contractId)||{};const t=tenantById(c.tenantId),pr=propById(c.propId);
+      rows.push([esc(fmtDate(p.date)),esc(t.name),esc(pr.name),esc(p.type),esc(p.amount),esc(p.method),esc(p.ref),esc(p.notes)].join(','));
+    });
+    filename='دفعات';
+  }
+  if(type==='expenses'){
+    const h=['التاريخ','العقار','النوع','المبلغ','ملاحظات'];
+    rows.push(h.join(','));
+    DB.expenses().forEach(e=>{
+      const p=propById(e.propId);
+      rows.push([esc(fmtDate(e.date)),esc(p.name||'عام'),esc(e.type),esc(e.amount),esc(e.notes)].join(','));
+    });
+    filename='مصاريف';
+  }
+  if(type==='all'){
+    rows.push(''); rows.push('=== الدفعات ===');
+    const h2=['التاريخ','المستأجر','النوع','المبلغ','طريقة الدفع'];rows.push(h2.join(','));
+    DB.payments().forEach(p=>{const c=DB.contracts().find(x=>x.id===p.contractId)||{};const t=tenantById(c.tenantId);rows.push([esc(fmtDate(p.date)),esc(t.name),esc(p.type),esc(p.amount),esc(p.method)].join(','));});
+    rows.push(''); rows.push('=== المصاريف ===');
+    const h3=['التاريخ','العقار','النوع','المبلغ'];rows.push(h3.join(','));
+    DB.expenses().forEach(e=>{const p=propById(e.propId);rows.push([esc(fmtDate(e.date)),esc(p.name||'عام'),esc(e.type),esc(e.amount)].join(','));});
+    filename='جميع_البيانات';
+  }
+  const bom='﻿';
+  const blob=new Blob([bom+rows.join('
+')],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');a.href=url;
+  a.download=`عقاراتي_${filename}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();URL.revokeObjectURL(url);
+  showToast('تم التصدير إلى Excel ✓','success');
+}
+
+function confirmClearAllData(){
+  if(!confirm('⚠ تحذير: سيتم حذف جميع البيانات نهائياً ولا يمكن التراجع. هل أنت متأكد تماماً؟'))return;
+  if(!confirm('تأكيد أخير: هل تريد فعلاً حذف كل البيانات؟'))return;
+  ['props','tenants','contracts','expenses','payments'].forEach(k=>localStorage.removeItem('iq_'+k));
+  localStorage.removeItem('iq_conditions');localStorage.removeItem('iq_sig');
+  checkAndSeed();navigate('dashboard');
+  showToast('تم حذف وإعادة تهيئة البيانات','success');
+}
+
+/* ===== INIT ===== */
+function initApp(){checkAndSeed();navigate('dashboard');}
+
+document.addEventListener('DOMContentLoaded',()=>{
+  if(isLoggedIn())showApp();
+  E('login-username').addEventListener('keydown',e=>{if(e.key==='Enter')E('login-password').focus();});
+  E('login-password').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+});
+</script>
+</body>
+</html>
